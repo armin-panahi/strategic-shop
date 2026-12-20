@@ -80,7 +80,7 @@
   .header-banner { margin-top: .5rem; font-size: .75rem; padding: .25rem; min-height: 2rem; }
   .dock {
     inset-inline: .75rem;
-    height: 3rem;
+    height: 3.5rem;
     bottom: calc(.75rem + env(safe-area-inset-bottom));
     border: 0;
     border-radius: 2rem;

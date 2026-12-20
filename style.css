@@ -1826,7 +1826,7 @@ main > .back-bar + * { margin-top: 1rem; }
   .bar .search input { font-size: var(--text-label); }
 }
 @media (max-width: 39.99rem) {
-  :root { --dock-height: calc(4rem + env(safe-area-inset-bottom)); }
+  :root { --dock-height: calc(4.5rem + env(safe-area-inset-bottom)); }
   html { scroll-padding-bottom: var(--dock-height); }
   .app { padding-block-end: var(--dock-height); }
   .delivery { display: none; }
