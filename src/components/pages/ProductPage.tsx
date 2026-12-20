@@ -1,5 +1,6 @@
+import { useRecent } from '../../hooks/useRecent';
 import { FavoriteButton } from '../Favorites';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useParams } from '@tanstack/react-router';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useCartStore } from '../../hooks/useCartStore';
@@ -53,11 +54,16 @@ function Purchase({ item }: { item: ProductItem }) {
 export default function ProductPage() {
   const { productId } = useParams({ from: '/product/$productId' });
   const state = useCatalog();
+  const visit = useRecent(s => s.visit);
+  const item = state.status === 'success' || state.status === 'empty'
+    ? state.data.items.get(Number(productId)) : undefined;
+  useEffect(() => {
+    if (item) visit(item.product.id);
+  }, [item, visit]);
   if (state.status === 'loading' || state.status === 'error') {
     return <LoadStatus state={state} onRetry={state.retry}>{null}</LoadStatus>;
   }
   const model = state.data;
-  const item = model.items.get(Number(productId));
   if (!item) return (
     <section className="bonus-page">
       <h1>محصول پیدا نشد</h1>

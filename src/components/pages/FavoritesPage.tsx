@@ -18,6 +18,7 @@ export default function FavoritesPage() {
         <h1 id="favorites-title"><Heart /> علاقه‌مندی‌ها</h1>
         <span className="catalog__count" aria-live="polite">{items.length.toLocaleString('fa-IR')} کالا</span>
       </div>
+      <Link className="back-btn" to="/recent" search={{}}>بازدیدهای اخیر ←</Link>
       {temporary && <p role="status">ذخیره در مرورگر ممکن نشد. تغییرات فقط تا بارگذاری مجدد صفحه می‌مانند.</p>}
       {items.length > 0 ? <ul className="grid"><ProductGrid items={items} catalog /></ul> :
         <div className="favorites-empty">

@@ -8,9 +8,10 @@ import type { ProductItem } from '../types';
 type ProductCardProps = {
   item: ProductItem;
   catalog: boolean;
+  onForget?: (id: number) => void;
 };
 
-function ProductCard({ item, catalog }: ProductCardProps) {
+function ProductCard({ item, catalog, onForget }: ProductCardProps) {
   const Heading = catalog ? 'h2' : 'h3';
   const { product, price, oldPrice, percent, soldOut, art } = item;
   const add = useCartStore((state) => state.add);
@@ -41,6 +42,10 @@ function ProductCard({ item, catalog }: ProductCardProps) {
             </ProductPurchase>}
           </div>
         </div>
+        {onForget && <button className="forget-product" type="button"
+          aria-label={`حذف از تاریخچه، ${product.name}`} onClick={() => onForget(product.id)}>
+          حذف از تاریخچه
+        </button>}
       </article>
     </li>
   );

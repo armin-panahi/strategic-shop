@@ -2073,3 +2073,13 @@ main > .back-bar + * { margin-top: 1rem; }
     font-size: 1.5rem;
   }
 }
+
+@media (max-width: 29rem) {
+  #recent-products .sec-head { gap: .375rem; }
+  #recent-products .sec-head h2 { font-size: var(--text-body); }
+  #recent-products .cat__icon { display: none; }
+  #recent-products .catalog__count { white-space: nowrap; font-size: var(--text-caption); }
+}
+@media (max-width: 22rem) {
+  #recent-products .arrows { display: none; }
+}

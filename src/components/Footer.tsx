@@ -25,6 +25,7 @@ export default function Footer({ categories, categoryId, shop }: CategoryListPro
           <div>
             <h2>راهنما</h2>
             <ul id="foot-help">
+              <li><Link to="/recent" search={{}}>بازدیدهای اخیر</Link></li>
               {shop.help.map(item => <li key={item.label}>
                 {item.href && item.href !== '#' ? <StoreLink href={item.href}>{stripEmoji(item.label)}</StoreLink> : stripEmoji(item.label)}
               </li>)}

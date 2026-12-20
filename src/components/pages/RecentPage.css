@@ -1,0 +1,45 @@
+.recent-heading, .recent-heading button, .recent-confirm form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.recent-heading h1 { font-size: var(--text-title); }
+.recent-heading button, .forget-product {
+  color: var(--error);
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: var(--text-label);
+  min-height: var(--control);
+  font-weight: 600;
+}
+.forget-product {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  margin-top: var(--space-2);
+}
+.forget-product:hover, .recent-heading button:hover { color: var(--error); text-decoration: underline; }
+.recent-page p { color: var(--muted); font-size: var(--text-label); }
+.recent-empty, .recent-confirm {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: var(--space-5);
+}
+.recent-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-block: 4rem;
+  gap: var(--space-3);
+}
+.recent-empty .icon { width: 3rem; height: 3rem; color: var(--brand-ink); }
+.recent-page h2 { font-size: 1.125rem; }
+.recent-confirm { width: min(25rem, 94vw); }
+.recent-confirm p { margin-block: var(--space-4); }
+.recent-confirm::backdrop { background: rgb(5 26 15 / .56); }
+.recent-confirm .btn { flex: auto; padding-inline: var(--space-3); }
+.recent-confirm .btn:last-child { background: var(--red); color: var(--on-brand); }

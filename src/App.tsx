@@ -22,13 +22,17 @@ const homeRoute = createRoute({
 });
 const plpRoute = createRoute({ getParentRoute: () => rootRoute, path: '/plp/$carouselId', component: PlpPage });
 const productRoute = createRoute({ getParentRoute: () => rootRoute, path: '/product/$productId', component: lazyRouteComponent(() => import('./components/pages/ProductPage')) });
+const recentRoute = createRoute({
+  getParentRoute: () => rootRoute, path: '/recent',
+  component: lazyRouteComponent(() => import('./components/pages/RecentPage')),
+});
 const favoritesRoute = createRoute({
   getParentRoute: () => rootRoute, path: '/favorites',
   component: lazyRouteComponent(() => import('./components/pages/FavoritesPage')),
 });
 const cartRoute = createRoute({ getParentRoute: () => rootRoute, path: '/cart', component: lazyRouteComponent(() => import('./components/pages/CartPage'), 'CartPage') });
 const checkoutRoute = createRoute({ getParentRoute: () => rootRoute, path: '/checkout', component: lazyRouteComponent(() => import('./components/pages/CartPage')) });
-const routeTree = rootRoute.addChildren([homeRoute, plpRoute, productRoute, favoritesRoute, cartRoute, checkoutRoute]);
+const routeTree = rootRoute.addChildren([homeRoute, plpRoute, productRoute, recentRoute, favoritesRoute, cartRoute, checkoutRoute]);
 const router = createRouter({ routeTree, history: createHashHistory() });
 
 declare module '@tanstack/react-router' {

@@ -14,6 +14,7 @@ const { deliveryTotals } = await load('features/cart/cart-totals');
 const { sortProducts, parseSort } = await load('catalog/sort-products');
 const { searchKey } = await load('features/products/search-key');
 const { visibleProducts, searchProducts } = await load('features/products/search');
+const { recordVisit } = await load('features/products/recent');
 const { readFavorites } = await load('storage/favorites');
 
 const { rememberSearch, frequentSearches, historyLimit } = await load('features/products/search-history');
@@ -152,4 +153,16 @@ test('filter URL values reject invalid prices and categories', async () => {
   assert.deepEqual(parseFilters({ minPrice: -1, maxPrice: 0, groups: [1, 1, -3, '2'], discount: 101 }),
     { maxPrice: 0, groups: [1] });
   assert.deepEqual(parseFilters({ minPrice: 500, maxPrice: 200, discount: 15 }), { minPrice: 500, discount: 15 });
+});
+
+test('repeat product visits move to the front without duplicates', () => {
+  const before = [2, 1, 3];
+  assert.deepEqual(recordVisit(before, 1), [1, 2, 3]);
+  assert.deepEqual(before, [2, 1, 3]);
+});
+test('recent products keep the last twenty distinct visits', () => {
+  const ids = Array.from({ length: 25 }, (_, i) => i + 1).reduce(recordVisit, []);
+  assert.equal(ids.length, 20);
+  assert.equal(ids[0], 25);
+  assert.equal(ids.at(-1), 6);
 });
