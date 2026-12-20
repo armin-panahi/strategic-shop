@@ -181,3 +181,28 @@ and stock are ready. It renders neither a monetary total nor checkout controls
 in those states, so unavailable prices cannot appear as zero. Retry remains the
 existing page action. Add/remove actions are ignored while catalog data is not ready.
 The old `cart-controls.ts` prop-drilling type has been removed.
+
+## Armin storefront design system
+
+[Shared values and themes](src/design.css) load before [component styles](style.css).
+Use the existing classes in React. Keep theme-specific values on .app and switch
+with data-theme="dark". Use logical spacing properties for Persian RTL.
+
+| Role | CSS contract | Usage |
+| --- | --- | --- |
+| Typography | --text-caption, --text-label, --text-card, --text-body, --text-title | Vazirmatn at 13, 14, 15, 16 and fluid 22–30 px with a 16 px root |
+| Spacing | --space-1 through --space-6 | 4, 8, 12, 16, 24 and 32 px at the default root size |
+| Surfaces | --bg, --surface, --line, --elevation | Warm canvas, cards and compact panels |
+| Text | --ink, --muted, --brand-ink | Main content, metadata and price emphasis |
+| Actions | .btn.btn--green, .add, .checkout | Green purchase actions with white text and a 44 px minimum target height |
+| Promotion | .btn, .btn.btn--outline | Gold emphasis and secondary action on the dark hero |
+| Status | --red, --error, --focus | Filled discount badges, validation text and keyboard focus |
+| Shape | --radius-control, --radius, --radius-pill | Fields and square controls, panels, pill actions |
+| Motion | --speed, --ease | 160 ms control feedback with reduced motion support |
+
+Use .checkout-field with a linked label, input, aria-invalid and an associated
+alert. Keep the error message visible alongside the border change. Use native
+disabled buttons for unavailable items and aria-current="page" for active sorting.
+
+Check new components in both themes at 320, 390 and 1440 px. Verify long Persian
+labels, discounted prices, keyboard focus, disabled controls and invalid input.

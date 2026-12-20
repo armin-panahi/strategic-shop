@@ -1,0 +1,109 @@
+/* ========== Font (Vazirmatn) ========== */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ========== Tokens ========== */
+:root {
+  color-scheme: light dark;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --gutter: var(--space-4);
+  --text-caption: .8125rem;
+  --text-label: .875rem;
+  --text-card: .9375rem;
+  --text-body: 1rem;
+  --text-title: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+  --control: 2.75rem;
+  --radius-control: .875rem;
+  --radius-pill: 999px;
+  --speed: 160ms;
+  --radius: 1.125rem;
+  --card-w: 9.75rem;
+  --bar-h: 3.75rem;
+  --search-row: 3.25rem;
+  --header-h: calc(var(--bar-h) + var(--search-row) + 1px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+
+/* ========== Theme ========== */
+.app {
+  color-scheme: light;
+  --brand: #146b44;
+  --action: var(--brand);
+  --action-hover: #105635;
+  --error: #b22f19;
+  --field-line: #818e84;
+  --elevation: 0 3px 12px rgb(22 61 39 / .045);
+  --brand-deep: #14532f;
+  --brand-ink: var(--brand-deep);
+  --green-soft: #dcefe3;
+  --gold: #f5b73d;
+  --red: #c4381c;
+  --bg: #faf8f2;
+  --surface: #fff;
+  --ink: #1b2a21;
+  --muted: #56635b;
+  --line: #e7dfd1;
+  --cream: #fdecc4;
+  --focus: #0a58ca;
+  --t1: #fadbd5; --t2: #dce6fa; --t3: #fdeec9;
+  --t4: #d6f0e3; --t5: #eadff6; --t6: #fbd9d9;
+  --foot: #15231b; --foot-title: #ffffff; --foot-mute: #a3aea8; --foot-accent: #ffd166;
+  --search-ring: var(--brand);
+
+  /* ========== Fixed Colours ========== */
+  --on-brand: #fff;
+  --on-brand-line: rgb(255 255 255 / .7);
+  --on-brand-hover: rgb(255 255 255 / .12);
+  --on-gold: #2b2100;
+  --hero-bg: var(--brand-deep);
+  --hero-disc: var(--brand);
+  --hero-soft: #d3ecdc;
+  --paper: #fff;
+  --paper-ink: #17211b;
+  --paper-mute: #3f4d44;
+  --paper-faint: #5f6b64;
+  --halo: rgb(255 255 255 / .06);
+  --foot-line: rgb(255 255 255 / .14);
+  --scrim: rgb(0 0 0 / .35);
+  --shadow-pop: rgb(0 0 0 / .25);
+  --shadow-soft: rgb(0 0 0 / .28);
+  --shadow-md: rgb(0 0 0 / .45);
+  --shadow-lg: rgb(0 0 0 / .5);
+  --shadow-green: rgb(20 50 30 / .5);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app[data-theme='dark'] {
+  color-scheme: dark;
+  --brand-ink: #86d9a9;
+  --error: #ff9986;
+  --field-line: #81968a;
+  --elevation: 0 3px 12px rgb(0 0 0 / .16);
+  --green-soft: #21402f;
+  --bg: #0f1a14;
+  --surface: #17271e;
+  --ink: #e8efe9;
+  --muted: #a9b9ae;
+  --line: #2b3f33;
+  --cream: #3a3220;
+  --focus: #8fb8ff;
+  --t1: #4a2d29; --t2: #28344f; --t3: #4a3d22;
+  --t4: #204433; --t5: #382d4a; --t6: #4a2a2b;
+  --search-ring: #86d9a9;
+}
