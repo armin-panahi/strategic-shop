@@ -124,12 +124,28 @@
 .hero .hero__promo-title { font-size: clamp(1.2rem,1.8vw,1.65rem); color: var(--brand-ink); font-weight: 900; }
 .hero .hero__promo-art { max-width: none; width: 150%; margin: 0 -30% 0 0; align-self: end; }
 .hero .hero__promo .btn { grid-area: auto; background: transparent; border: 1px solid currentColor; color: var(--brand-ink); font-size: .875rem; padding-inline: .75rem; }
+.hero .hero__promo[data-art="dairy"] {
+  background: linear-gradient(90deg, transparent 30%, #00272eeb 57%),
+    url('/assets/images/hero/fresh-dairy.webp') left center / cover;
+  --brand-ink: #fff;
+  --muted: #d3ebe9;
+}
+.hero .hero__promo[data-art="dairy"] .btn {
+  background: #fff9e6;
+  color: #003e38;
+  border-color: transparent;
+}
 #categories { margin-block-start: 1rem; }
 #categories .sec-head { margin: 0; }
 #categories .cats { display: flex; flex-wrap: nowrap; margin-top: 0; justify-content: space-around; overflow-x: auto; scrollbar-width: none; gap: .75rem; padding: .4rem; }
 #categories .cats li { flex: 0 0 auto; }
 #categories .cat__icon-wrap { width: clamp(4rem,6vw,5.25rem); height: auto; aspect-ratio: 1; border-radius: 50%; }
 @media(max-width:59.99rem) {
+  .hero .hero__promo[data-art="dairy"] {
+    background-color: #00272e;
+    background-size: 100% 100%, auto 100%;
+    background-repeat: no-repeat;
+  }
   .hero-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .hero-track > div { flex: 0 0 100%; scroll-snap-align: start; }
   .hero-dots { display: flex; justify-content: center; }

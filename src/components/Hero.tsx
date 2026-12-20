@@ -41,13 +41,13 @@ export default function Hero({ model }: { model: ShopModel }) {
             </StoreLink>}
           </div>
         </div>
-        <div className="hero__promo">
+        <div className="hero__promo" data-art={art}>
           <div className="hero__promo-copy">
             <h2 className="hero__promo-title">{stripEmoji(side.title)}</h2>
             <p className="hero__promo-note">{stripEmoji(side.text)}</p>
             {side.cta && <StoreLink className="btn btn--green" href={side.cta.href}>{stripEmoji(side.cta.label)}</StoreLink>}
           </div>
-          <img className="hero__promo-art" fetchPriority="high" src={`./assets/images/hero/small/${art}.webp`} alt="" width={width} height={height} decoding="async" />
+          {art !== 'dairy' && <img className="hero__promo-art" fetchPriority="high" src={`./assets/images/hero/small/${art}.webp`} alt="" width={width} height={height} decoding="async" />}
         </div>
       </div>
       <div className="hero-dots">
