@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useLocation, useNavigate, useSearch } from '@tanstack/react-router';
 import { catalogResults, parseFilters, type Filters } from '../catalog/sort-products';
 import { searchKey } from '../features/products/search-key';
 import { selectionView } from '../features/products/selection';
@@ -119,6 +119,7 @@ export default function Filters({ items, category }: Props) {
   const state = useCatalog();
   const search = useSearch({ strict: false });
   const navigate = useNavigate();
+  const root = useLocation({ select: location => location.pathname === '/' });
   const [editing, setEditing] = useState(false);
   if (state.status !== 'success' && state.status !== 'empty') return null;
   const current = parseFilters(search);
@@ -127,7 +128,7 @@ export default function Filters({ items, category }: Props) {
     const common = { ...(search.q ? { q: search.q } : {}), ...(search.sort ? { sort: search.sort } : {}) };
     if (global) void navigate({ to: '/', search: { ...common, all: true, ...next } });
     else void navigate({ to: '.', resetScroll: false, search: {
-      ...common, ...(search.category ? { category: search.category } : {}), ...(search.all ? { all: true } : {}), ...next,
+      ...common, ...(search.category ? { category: search.category } : {}), ...(search.all || (root && !search.q && !search.category) ? { all: true } : {}), ...next,
     } });
   }
   const chips: { name: string; clear: () => void }[] = [];

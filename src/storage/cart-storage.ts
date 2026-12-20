@@ -37,8 +37,10 @@ export function saveCart(cart: readonly CartLine[]): void {
   }
 }
 
-export function watchCart(changed: (cart: CartLine[]) => void): void {
-  window.addEventListener('storage', (event: StorageEvent) => {
-    if (event.storageArea === localStorage && (event.key === CART_KEY || event.key === null)) changed(loadCart());
-  });
+export function watchCart(changed: (cart: CartLine[]) => void) {
+  function receive(event: StorageEvent) {
+    if (event.key === CART_KEY || event.key === null) changed(loadCart());
+  }
+  window.addEventListener('storage', receive);
+  return () => window.removeEventListener('storage', receive);
 }

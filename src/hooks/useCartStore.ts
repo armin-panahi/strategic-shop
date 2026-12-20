@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { CartLine, ProductItem } from '../types';
 import { changeCart, reconcileCart } from '../features/cart/cart';
-import { loadCart, saveCart } from '../storage/cart-storage';
+import { loadCart, saveCart, watchCart } from '../storage/cart-storage';
 
 type CartState = {
   lines: CartLine[];
@@ -39,8 +39,26 @@ export const useCartStore = create<CartState>()((set) => ({
   })),
 }));
 
+let syncing = false;
 const unsubscribe = useCartStore.subscribe((state, previous) => {
-  if (state.lines !== previous.lines) saveCart(state.lines);
+  if (!syncing && state.lines !== previous.lines) saveCart(state.lines);
 });
 
-if (import.meta.hot) import.meta.hot.dispose(unsubscribe);
+const stopWatching = watchCart(lines => {
+  const state = useCartStore.getState();
+  const next = state.catalogStatus === 'ready'
+    ? reconcileCart(lines, id => state.items.get(id)?.stock ?? 0)
+    : lines;
+  // A tab with older catalog data must not rewrite another tab's saved quantities.
+  syncing = true;
+  try {
+    useCartStore.setState({ lines: next });
+  } finally {
+    syncing = false;
+  }
+});
+
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  unsubscribe();
+  stopWatching();
+});

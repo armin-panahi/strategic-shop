@@ -1,8 +1,11 @@
+import { showsCatalog } from '../catalog/sort-products';
 import { useLocation, useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import type { ShopModel } from '../types';
 
 export function useShopNavigation(model: ShopModel) {
-  const { q = '', category, all } = useSearch({ strict: false });
+  const params = useSearch({ strict: false });
+  const { q = '', category } = params;
+  const all = showsCatalog(params);
   const { carouselId, productId } = useParams({ strict: false });
   const pathname = useLocation({ select: (location) => location.pathname });
   const navigate = useNavigate();

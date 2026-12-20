@@ -33,12 +33,12 @@ function nearby(term: string, word: string): boolean {
   return long.slice(i + 1) === short.slice(i);
 }
 
-export function searchProducts(index: readonly SearchIndexEntry[], query: string, sort: Sort = SORTS[0]): SearchResult {
-  const terms = searchKey(query).split(' ').filter(Boolean);
-  if (!terms.length) return { items: [], correction: null };
-  const items = exact(index, terms, sort);
-  if (items.length || terms.length > 8) return { items, correction: null };
+type Vocabulary = { candidates: Set<string>; compounds: Map<string, string> };
+const vocabularies = new WeakMap<readonly SearchIndexEntry[], Vocabulary>();
 
+function vocabulary(index: readonly SearchIndexEntry[]) {
+  const cached = vocabularies.get(index);
+  if (cached) return cached;
   // Match complete product names and category words, never prices, sizes or arbitrary tags.
   const candidates = new Set<string>();
   const compounds = new Map<string, string>();
@@ -50,6 +50,18 @@ export function searchProducts(index: readonly SearchIndexEntry[], query: string
       if (next) compounds.set(word + next, word + ' ' + next);
     }
   }
+  const result = { candidates, compounds };
+  vocabularies.set(index, result);
+  return result;
+}
+
+export function searchProducts(index: readonly SearchIndexEntry[], query: string, sort: Sort = SORTS[0]): SearchResult {
+  const terms = searchKey(query).split(' ').filter(Boolean);
+  if (!terms.length) return { items: [], correction: null };
+  const items = exact(index, terms, sort);
+  if (items.length || terms.length > 8) return { items, correction: null };
+
+  const { candidates, compounds } = vocabulary(index);
   const corrected = terms.map(term => {
     if (term.length < 3 || term.length > 32 || !/^\p{L}+$/u.test(term) || candidates.has(term)) return term;
     const compound = compounds.get(term);

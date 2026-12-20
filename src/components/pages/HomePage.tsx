@@ -1,3 +1,4 @@
+import { showsCatalog } from '../../catalog/sort-products';
 import { useSearch } from '@tanstack/react-router';
 import { useCatalog } from '../../hooks/useCatalog';
 import { selectionView } from '../../features/products/selection';
@@ -7,13 +8,14 @@ import LoadStatus from '../LoadStatus';
 
 export default function HomePage() {
   const state = useCatalog();
-  const { q = '', category: slug, all } = useSearch({ from: '/' });
+  const search = useSearch({ from: '/' });
+  const { q = '', category: slug } = search;
   if (state.status !== 'success' && state.status !== 'empty') {
     return <LoadStatus state={state} onRetry={state.retry}>{null}</LoadStatus>;
   }
   const model = state.data;
   const category = slug ? model.categoryBySlug.get(slug) : undefined;
-  if (all && !q && !category) {
+  if (showsCatalog(search) && !q && !category) {
     return <Catalog correction={null} title="همه کالاها" items={[...model.items.values()]} />;
   }
   if (q || category) {

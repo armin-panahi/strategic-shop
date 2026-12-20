@@ -210,3 +210,47 @@ test('home retains browsing interests alongside multiple cart pairings', async (
   assert.equal(picks.length, 4);
   assert.equal(picks.filter(pick => pick.paired).length, 2);
 });
+
+test('clearing a search keeps active filters visible even with a zero price ceiling', async () => {
+  const { showsCatalog, parseFilters } = await load('catalog/sort-products');
+  for (const raw of [{ available: true }, { groups: [2] }, { minPrice: 1 }, { maxPrice: 0 }, { sale: true }, { discount: 10 }]) {
+    assert.equal(showsCatalog(parseFilters(raw)), true);
+  }
+  assert.equal(showsCatalog({ sort: 'price' }), true);
+  assert.equal(showsCatalog({ sort: 'default' }), false);
+  assert.equal(showsCatalog(parseFilters({ discount: -1, groups: [] })), false);
+});
+
+test('corrected search, category and final price filters agree on the same item', async () => {
+  const { catalogResults, parseFilters } = await load('catalog/sort-products');
+  const dairy = { ...milk, product: { ...milk.product, categoryId: 2 } };
+  const entry = { item: dairy, name: 'شیر', text: 'شیر', categoryWords: ['لبنیات'] };
+  const result = searchProducts([entry], 'شيرر');
+  assert.equal(result.correction, 'شیر');
+  const filters = parseFilters({ groups: [2], available: true, discount: 15, maxPrice: 32300 });
+  assert.deepEqual(catalogResults(result.items, filters), [dairy]);
+  assert.deepEqual(catalogResults(result.items, { ...filters, maxPrice: 32299 }), []);
+  assert.deepEqual(catalogResults(result.items, { ...filters, groups: [1] }), []);
+});
+
+test('corrections do not carry over to a different catalog', () => {
+  assert.equal(searchProducts(groceryIndex, 'شیرر').correction, 'شیر');
+  assert.equal(searchProducts(groceryIndex.slice(1), 'شیرر').correction, null);
+});
+
+test('suggestions respond to cart and recent changes without rewriting favorites', async () => {
+  const { recommendations } = await load('features/products/recommendations');
+  const context = { placement: 'home', items: recommendationCatalog(), favorites: [1], recent: [], cart: [] };
+  const ids = overrides => recommendations({ ...context, ...overrides }).map(pick => pick.item.product.id);
+  assert.equal(ids({})[0], 1);
+  assert.ok(!ids({ cart: [1] }).includes(1));
+  assert.ok(!ids({ recent: [1] }).includes(1));
+  assert.equal(ids({})[0], 1);
+});
+
+test('retry only temporary catalog failures', async () => {
+  const { retryable } = await load('api/http');
+  for (const status of [502, 503, 504]) assert.ok(retryable({ kind: 'http', status }));
+  for (const status of [400, 403, 404, 429]) assert.equal(retryable({ kind: 'http', status }), false);
+  for (const kind of ['shape', 'parse']) assert.equal(retryable({ kind }), false);
+});

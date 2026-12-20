@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { rememberSearch, type SearchEntry } from '../features/products/search-history';
-import { loadSearchHistory, saveSearchHistory } from '../storage/search-history';
+import { loadSearchHistory, saveSearchHistory, watchSearchHistory } from '../storage/search-history';
 
 type HistoryState = {
   entries: SearchEntry[];
@@ -19,3 +19,6 @@ export const useSearchHistory = create<HistoryState>((set, get) => {
     remove: term => update(term ? get().entries.filter(entry => entry.term !== term) : []),
   };
 });
+
+const unsubscribe = watchSearchHistory(entries => useSearchHistory.setState({ entries }));
+if (import.meta.hot) import.meta.hot.dispose(unsubscribe);

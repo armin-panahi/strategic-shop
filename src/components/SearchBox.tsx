@@ -54,7 +54,7 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
   const form = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(false);
-  const [draft, setDraft] = useState(query);
+  const [draft, setDraft] = useState('');
   const inline = path === '/' || path.startsWith('/plp/');
   const text = inline ? query : draft;
   const remember = useSearchHistory(state => state.remember);

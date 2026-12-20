@@ -25,3 +25,11 @@ export function saveSearchHistory(entries: SearchEntry[]) {
     // Private browsing may allow in-memory history only.
   }
 }
+
+export function watchSearchHistory(sync: (entries: SearchEntry[]) => void) {
+  function receive(event: StorageEvent) {
+    if (event.key === key || event.key === null) sync(loadSearchHistory());
+  }
+  window.addEventListener('storage', receive);
+  return () => window.removeEventListener('storage', receive);
+}

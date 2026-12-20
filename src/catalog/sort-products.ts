@@ -47,6 +47,12 @@ export function parseFilters(raw: Record<string, unknown>): Filters {
   };
 }
 
+export function showsCatalog(search: Filters & { all?: boolean; sort?: PriceSort }) {
+  return Boolean(search.all || (search.sort && search.sort !== 'default') ||
+    search.available || search.sale || search.discount || search.groups?.length ||
+    search.minPrice || search.maxPrice !== undefined);
+}
+
 export function catalogResults(
   items: readonly ProductItem[],
   { available, sale, minPrice, maxPrice, discount, groups, sort = 'default' }: Filters & { sort?: PriceSort },

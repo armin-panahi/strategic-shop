@@ -23,8 +23,14 @@ const pairings = [
 
 const pairs = pairings.map(([first, second]) => [new Set(first.split(' ')), new Set(second.split(' '))] as const);
 
+const tokensByItem = new WeakMap<ProductItem, string[]>();
+
 function words(item: ProductItem) {
-  return searchKey(item.product.name).split(' ');
+  const cached = tokensByItem.get(item);
+  if (cached) return cached;
+  const tokens = searchKey(item.product.name).split(' ');
+  tokensByItem.set(item, tokens);
+  return tokens;
 }
 
 function complements(a: ProductItem, b: ProductItem) {
@@ -48,9 +54,9 @@ function similarity(a: ProductItem, b: ProductItem) {
 
 export function recommendations({ items, favorites, recent, cart, current, placement }: Context) {
   const lookup = (ids: readonly number[]) => ids.flatMap(id => items.get(id) ?? []);
-  const saved = lookup(favorites);
-  const viewed = lookup(recent);
-  const basket = lookup(cart);
+  const saved = placement === 'home' ? lookup(favorites) : [];
+  const viewed = placement === 'home' ? lookup(recent) : [];
+  const basket = placement === 'product' ? [] : lookup(cart);
   const ranked = [];
   const inCart = new Set(cart);
   const likedIds = new Set(favorites);
@@ -58,7 +64,8 @@ export function recommendations({ items, favorites, recent, cart, current, place
   for (const item of items.values()) {
     const { id, categoryId } = item.product;
     if (item.soldOut || item.stock <= 0 || inCart.has(id) || id === current?.product.id) continue;
-    const partner = placement === 'product' ? undefined : basket.find(other => complements(other, item));
+    if (placement === 'home' && visited.has(id)) continue;
+    const partner = basket.find(other => complements(other, item));
     let score = 0;
     let reason = '';
     if (placement === 'product') {
@@ -70,9 +77,8 @@ export function recommendations({ items, favorites, recent, cart, current, place
       score = 10;
       reason = 'کنار ' + partner.product.name;
     } else {
-      if (visited.has(id)) continue;
-      const liked = Math.max(0, ...saved.map(other => similarity(other, item)));
-      const seen = Math.max(0, ...viewed.map((other, i) => similarity(other, item) / (1 + i / 5)));
+      const liked = saved.reduce((best, other) => Math.max(best, similarity(other, item)), 0);
+      const seen = viewed.reduce((best, other, i) => Math.max(best, similarity(other, item) / (1 + i / 5)), 0);
       score = liked + seen + (partner ? 6 : 0);
       if (partner) reason = 'مکمل سبد شما';
       else if (likedIds.has(id)) reason = 'از علاقه‌مندی‌ها';
