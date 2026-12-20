@@ -159,7 +159,7 @@
 @media(prefers-reduced-motion:no-preference){ .hero-track { scroll-behavior: smooth; } }
 
 /* Special offers */
-.offers { --offers-pad: .875rem; --offers-intro-w: 11rem; --card-w: 10.75rem; margin-top: 1.25rem; }
+.offers { --offers-pad: .875rem; --offers-intro-w: 11rem; --card-w: 12.25rem; margin-top: 1.25rem; }
 .offers__box {
   display: grid; grid-template-columns: var(--offers-intro-w) minmax(0,1fr);
   padding: 0 var(--offers-pad); border-radius: var(--panel);
@@ -171,14 +171,13 @@
 .offers__timer-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; border-color: #ffffff99; font-size: .75rem; padding: .25rem .6rem; min-height: 2rem; }
 .offers__art { order: -1; max-width: 8rem; }
 .sale-countdown__label { display: none; }
-.offers__list { gap: 2px; }
-.offers .card { border-radius: 0; border: 0; padding: .625rem; box-shadow: none; }
+.offers__list { gap: .75rem; }
 .offers .card:hover, .offers .card:focus-within { transform: none; }
 .offers__nav { top: 50%; width: 2.5rem; height: 2.5rem; }
 .offers__nav--prev { inset-inline-start: calc(var(--offers-intro-w) - .375rem); }
 .offers__nav--next { inset-inline-end: .3rem; }
 @media(max-width: 47.99rem) {
-  .offers { --offers-pad: .65rem; --card-w: 7rem; }
+  .offers { --offers-pad: .65rem; --card-w: 11rem; }
   .offers__box { grid-template-columns: 100%; }
   .offers__intro { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: .5rem 0 0; }
   .offers__art { display: none; }
@@ -244,62 +243,16 @@
   padding-block: .75rem 1rem;
 }
 .shelf .arrows:not(:has(button:enabled)) { display: none; }
-:is(.rail, .grid) .card {
+.card:has(> article) {
+  border-radius: 1.125rem;
   box-shadow: none;
-  border-radius: 1rem;
+  min-width: 0;
 }
-:is(.rail, .grid) .card:focus-within { border-color: var(--brand); }
-.card .pic { aspect-ratio: 1; border-radius: 0; }
-.card .pic > img { width: 100%; height: 100%; }
-.card .product-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-size: .82rem;
-  font-weight: 600;
-  line-height: 1.8;
-  height: 3.6em;
-}
-.card--out .unavailable { grid-column: 1 / -1; background: transparent; padding: 0; }
-.card .buy { padding-top: .25rem; gap: 0; }
-.card .price {
-  width: 100%; background: transparent; padding: 0; border: 0; color: inherit;
-  grid-template-columns: auto 1fr;
-  align-items: center; align-content: end;
-  gap: .125rem .35rem; text-align: start;
-}
-.card .price .badge {
-  position: static; background: #d82c35; color: white;
-  padding: 0 .4rem; font-size: .7rem;
-}
-.card .price del { font-size: .7rem; color: var(--muted); }
-.card .price strong { grid-column: 1 / -1; color: var(--ink); font-size: .95rem; }
-.card .price small { font-size: .68rem; }
-@media (max-width: 47.99rem) {
-  .offers .card { padding: .5rem; }
-  .offers .unavailable { min-height: 2.4rem; }
-  .offers .card .product-title { font-size: .69rem; margin-top: .25rem; }
-  .offers .card .price { min-height: 2.4rem; gap: .125rem .25rem; }
-  .offers .price strong { font-size: .75rem; }
-  .offers .price .badge { padding-inline: .3rem; font-size: .6rem; }
-  .offers .price del, .offers .price small { font-size: .59rem; }
-  .offers .buy__control .stepper__btn { width: 2rem; }
-  .offers .buy__control:has(.stepper) { inset-inline: .125rem; }
-}
-.card:not(.card--out) .buy__control {
-  position: absolute; inset: .4rem auto auto .4rem; z-index: 1;
-}
-.card .buy__control:has(.stepper) { inset: 3.25rem .4rem auto; background: var(--surface); }
-.card .add { width: var(--control); padding: 0; border-radius: 50%; font-size: 0; gap: 0; }
-.card .add .icon { width: 1.25rem; height: 1.25rem; }
-.card__body[data-actions="false"]:not(:has(:focus-visible)) :is(.favorite-toggle, .buy__control:has(.add)) {
-  opacity: 0; pointer-events: none;
-}
-@media (hover: hover) {
-  .card:hover .card__body[data-actions="false"]:not(:has(:focus-visible)) :is(.favorite-toggle, .buy__control:has(.add)) {
-    opacity: 1; pointer-events: auto;
-  }
-}
+.card:focus-within { border-color: var(--brand); }
+.card .badge { background: #c53719; color: white; }
+.card .price { text-align: start; }
+.card .buy { gap: .625rem; }
+.card .add, .card .buy__control .stepper { border-radius: .875rem; }
 @media (max-width: 26rem) {
   .shelf:not(.offers) .card { flex-basis: calc((100% - .75rem) / 2); min-width: 0; }
   .shelf:not(.offers) .catalog__count { font-size: .75rem; }
