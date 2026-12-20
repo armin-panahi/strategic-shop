@@ -207,8 +207,9 @@ test('home retains browsing interests alongside multiple cart pairings', async (
     catalog.set(id, { ...catalog.get(5), product: { id, name, categoryId: 3, tags: [] }, percent: 30 });
   }
   const picks = recommendations({ placement: 'home', items: catalog, favorites: [], recent: [1], cart: [1] });
-  assert.equal(picks.length, 4);
-  assert.equal(picks.filter(pick => pick.paired).length, 2);
+  assert.equal(picks.length, 6);
+  assert.equal(new Set(picks.map(pick => pick.item.product.id)).size, 6);
+  assert.equal(picks.slice(0, 4).filter(pick => pick.paired).length, 2);
 });
 
 test('clearing a search keeps active filters visible even with a zero price ceiling', async () => {

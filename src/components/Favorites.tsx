@@ -31,9 +31,9 @@ export function FavoritesLink({ mobile = false }: { mobile?: boolean }) {
   const count = state.status === 'success' || state.status === 'empty'
     ? ids.filter(id => state.data.items.has(id)).length : ids.length;
   return (
-    <Link className="favorites-link" to="/favorites" search={{}} title="علاقه‌مندی‌ها">
+    <Link className="favorites-link" to="/favorites" search={{}} aria-label={count ? `علاقه‌مندی‌ها، ${count.toLocaleString('fa-IR')} کالا` : 'علاقه‌مندی‌ها'} title="علاقه‌مندی‌ها">
       <Heart />
-      <span className={mobile ? '' : 'sr-only'}>علاقه‌مندی‌ها</span>
+      <span className={mobile ? '' : 'favorites-caption'}>علاقه‌مندی‌ها</span>
       {count > 0 && <b>{count.toLocaleString('fa-IR')}</b>}
     </Link>
   );

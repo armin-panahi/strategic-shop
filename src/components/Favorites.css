@@ -1,4 +1,4 @@
-.bar > .favorites-link { display: none; }
+.bar > .favorites-link, .favorites-caption { display: none; }
 .favorite-toggle, .bar > .favorites-link {
   align-items: center;
   justify-content: center;

@@ -96,10 +96,12 @@ export function recommendations({ items, favorites, recent, cart, current, place
   // Reserve room for browsing interests when cart pairings dominate the first page.
   const unpaired = ranked.filter(pick => !pick.paired).length;
   let remainingPairs = Math.max(2, 4 - unpaired);
-  return ranked.filter(pick => {
+  const firstFour = ranked.filter(pick => {
     if (!pick.paired) return true;
     if (!remainingPairs) return false;
     remainingPairs--;
     return true;
   }).slice(0, 4);
+  const extra = ranked.filter(pick => !firstFour.includes(pick)).slice(0, 2);
+  return [...firstFour, ...extra];
 }

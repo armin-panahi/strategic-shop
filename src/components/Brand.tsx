@@ -5,10 +5,7 @@ export default function Brand() {
   return (
     <Link className="logo" to="/" search={{}}>
       <Logo />
-      <span>
-      <b>سوپرمارکت آرمین</b>
-      <small>همه‌چیز برای یک خرید خوب</small>
-      </span>
+      <b><span className="sr-only">سوپرمارکت </span>آرمین</b>
       <span className="sr-only">بازگشت به صفحه اصلی</span>
     </Link>
   );
