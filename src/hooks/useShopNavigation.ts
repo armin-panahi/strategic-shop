@@ -9,6 +9,7 @@ export function useShopNavigation(model: ShopModel) {
   const section = model.carousels.find((entry) => entry.id === carouselId);
   const selectedCategory = category && pathname === '/' ? model.categoryBySlug.get(category) : undefined;
   function title() {
+    if (pathname === '/favorites') return 'علاقه‌مندی‌ها';
     if (pathname === '/cart') return 'سبد خرید';
     if (pathname === '/checkout') return 'تسویه حساب';
     if (productId) return model.items.get(Number(productId))?.product.name ?? 'محصول';

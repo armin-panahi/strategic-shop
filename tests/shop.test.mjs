@@ -14,11 +14,19 @@ const { deliveryTotals } = await load('features/cart/cart-totals');
 const { sortProducts, parseSort } = await load('catalog/sort-products');
 const { searchKey } = await load('features/products/search-key');
 const { visibleProducts, searchProducts } = await load('features/products/search');
+const { readFavorites } = await load('storage/favorites');
 
 const { rememberSearch, frequentSearches, historyLimit } = await load('features/products/search-history');
 const milk = { product: { id: 1, name: 'شیر', price: 38000 }, price: 32300, stock: 2, percent: 15, soldOut: false };
 const items = new Map([[1, milk]]);
 const lines = [{ productId: 1, quantity: 2 }];
+
+test('favorites preserve order and reject duplicate or invalid IDs', () => {
+  assert.deepEqual(readFavorites('[201,101,201,-1,0,1.5,"202",null,{}]'), [201, 101]);
+});
+test('favorites start empty for missing, corrupt or incompatible browser data', () => {
+  for (const raw of [null, 'not JSON', '{}', 'true']) assert.deepEqual(readFavorites(raw), []);
+});
 
 test('adding at stock limit and unknown products', () => {
   assert.deepEqual(changeCart(lines, items, 1, 'add').lines, lines);

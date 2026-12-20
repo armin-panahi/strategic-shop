@@ -1,3 +1,4 @@
+import { FavoriteButton } from './Favorites';
 import { memo } from 'react';
 import { Link } from '@tanstack/react-router';
 import ProductPurchase from './ProductPurchase';
@@ -16,6 +17,7 @@ function ProductCard({ item, catalog }: ProductCardProps) {
   return (
     <li className={soldOut ? 'card card--out' : 'card'}>
       <article className="card__body">
+        <FavoriteButton product={product} />
         <Link to="/product/$productId" params={{ productId: String(product.id) }} search={{}}>
           <div className="pic">
             {art ? <img src={`./assets/images/products/${art}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" /> :

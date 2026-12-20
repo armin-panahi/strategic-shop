@@ -1,3 +1,4 @@
+import { FavoriteButton } from '../Favorites';
 import { useRef } from 'react';
 import { Link, useParams } from '@tanstack/react-router';
 import { useCatalog } from '../../hooks/useCatalog';
@@ -78,6 +79,7 @@ export default function ProductPage() {
       <article className="detail-main">
         <ProductPhoto item={item} />
         <div className="detail-info">
+          <FavoriteButton product={product} />
           <span className="detail-status" data-out={soldOut}>
             {soldOut ? 'فعلاً ناموجود' : stock <= 3 ? `فقط ${stock.toLocaleString('fa-IR')} عدد باقی مانده` : 'موجود در فروشگاه'}
           </span>

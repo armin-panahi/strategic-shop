@@ -1,3 +1,4 @@
+import { FavoritesLink } from './Favorites';
 import { Link, useLocation } from '@tanstack/react-router';
 import { useRef } from 'react';
 import { useDelivery } from '../hooks/useDelivery';
@@ -25,6 +26,7 @@ export default function DeliveryNav({ count, home }: { count: number; home: bool
         aria-label={address ? `ویرایش آدرس تحویل، ${address}` : 'انتخاب آدرس تحویل'}>
         <Pin /><span>{address || 'انتخاب آدرس'}</span>
       </button>
+      <FavoritesLink />
       <nav className="dock" aria-label="دسترسی سریع">
         <Link to="/" search={{}} activeOptions={{ exact: true, includeHash: true }} data-selected={home && !hash}
           onClick={() => window.scrollTo(0, 0)}>
@@ -35,6 +37,7 @@ export default function DeliveryNav({ count, home }: { count: number; home: bool
           <svg className="icon" aria-hidden="true">{[3,13].flatMap(x => [3,13].map(y =>
             <rect key={x + '-' + y} x={x} y={y} width="8" height="8" rx="2" />))}</svg>دسته‌ها
         </Link>
+        <FavoritesLink mobile />
         <button type="button" aria-haspopup="dialog" onClick={edit}><Pin />{address ? 'آدرس من' : 'آدرس تحویل'}</button>
         <button type="button" aria-controls="cart-panel"
           onPointerDown={() => {

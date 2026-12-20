@@ -1332,7 +1332,7 @@ main > * + * { margin-top: 2rem; }
   
   .bar {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
     grid-template-rows: var(--bar-h) 3rem;
     column-gap: 1.5rem; height: auto;
   }
@@ -1908,7 +1908,7 @@ main > .back-bar + * { margin-top: 1rem; }
     height: var(--dock-height);
     padding-block-end: env(safe-area-inset-bottom);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     background: var(--surface);
     border-block-start: 1px solid var(--line);
     box-shadow: 0 -4px 18px rgb(19 47 33 / .07);
