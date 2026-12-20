@@ -9,6 +9,7 @@ function Pin() {
 
 export default function DeliveryNav({ count, home }: { count: number; home: boolean }) {
   const { address, setAddress } = useDelivery();
+  const account = useRef<HTMLDialogElement>(null);
   const wasOpen = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -28,18 +29,19 @@ export default function DeliveryNav({ count, home }: { count: number; home: bool
       </button>
       <FavoritesLink />
       <nav className="dock" aria-label="دسترسی سریع">
-        <Link to="/" search={{}} activeOptions={{ exact: true, includeHash: true }} data-selected={home && !hash}
+        <Link aria-label="خانه" to="/" search={{}} activeOptions={{ exact: true, includeHash: true }} data-selected={home && !hash}
           onClick={() => window.scrollTo(0, 0)}>
-          <svg className="icon" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z" /></svg>خانه
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M3 11Q3 9 5 7.5L10 3Q12 1.5 14 3L19 7.5Q21 9 21 11V18Q21 22 17 22H7Q3 22 3 18Z" />
+            <path stroke="var(--surface)" d="M9 14q3 3 6 0" />
+          </svg>
         </Link>
-        <Link to="/" search={{}} hash="categories" data-selected={home && hash === 'categories'} activeOptions={{ exact: true, includeHash: true }}
+        <Link aria-label="دسته‌ها" to="/" search={{}} hash="categories" data-selected={home && hash === 'categories'} activeOptions={{ exact: true, includeHash: true }}
           onClick={() => document.getElementById('categories')?.scrollIntoView()}>
-          <svg className="icon" aria-hidden="true">{[3,13].flatMap(x => [3,13].map(y =>
-            <rect key={x + '-' + y} x={x} y={y} width="8" height="8" rx="2" />))}</svg>دسته‌ها
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">{[2,14].flatMap(x => [3,13].map(y =>
+            <rect key={x + '-' + y} x={x} y={y} width="8" height="8" rx="3" />))}</svg>
         </Link>
-        <FavoritesLink mobile />
-        <button type="button" aria-haspopup="dialog" onClick={edit}><Pin />{address ? 'آدرس من' : 'آدرس تحویل'}</button>
-        <button type="button" aria-controls="cart-panel"
+        <button type="button" aria-label={`سبد خرید، ${count.toLocaleString("fa-IR")} کالا`} aria-controls="cart-panel"
           onPointerDown={() => {
             wasOpen.current = document.getElementById('cart-btn')?.getAttribute('aria-expanded') === 'true';
           }}
@@ -50,9 +52,38 @@ export default function DeliveryNav({ count, home }: { count: number; home: bool
           cart?.click();
         }}>
           <svg className="icon" aria-hidden="true"><use href="#i-cart" /></svg>
-          سبد خرید{count > 0 && <b>{count.toLocaleString('fa-IR')}</b>}
+          {count > 0 && <b>{count.toLocaleString('fa-IR')}</b>}
         </button>
+        <a href="#contact" aria-label="راه‌های تماس" onClick={event => {
+          event.preventDefault();
+          document.getElementById('contact')?.scrollIntoView();
+        }}>
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 20 2 21l1-5a10 10 0 1 1 3 4Z M8 14q4 4 8 0" />
+          </svg>
+        </a>
+        <button type="button" aria-haspopup="dialog" aria-label="منوی من" onClick={() => account.current?.showModal()}>
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" /><circle cx="12" cy="9" r="3" /><path d="M6 20c0-8 12-8 12 0" />
+          </svg>
+        </button>
+        <a className="dock-support" href="tel:+989121234567" aria-label="تماس با پشتیبانی">
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 13v-2a8 8 0 0 1 16 0v3q0 7-8 7" />
+            <rect x="2" y="11" width="5" height="7" rx="2" /><rect x="17" y="11" width="5" height="7" rx="2" />
+          </svg>
+        </a>
       </nav>
+      <dialog ref={account} className="address-dialog account-menu" aria-label="منوی من">
+        <form method="dialog" onClick={event => {
+          if (event.target instanceof Element && event.target.closest('a')) account.current?.close();
+        }}>
+          <FavoritesLink mobile />
+          <Link to="/recent" search={{}}>بازدیدهای اخیر</Link>
+          <button type="button" onClick={() => { account.current?.close(); edit(); }}>آدرس تحویل</button>
+          <button className="btn" type="submit">بستن</button>
+        </form>
+      </dialog>
       <dialog className="address-dialog" ref={dialog} aria-labelledby="delivery-title">
         <form method="dialog" onSubmit={() => setAddress(input.current?.value.trim() ?? '')}>
           <h2 id="delivery-title">آدرس تحویل</h2>
