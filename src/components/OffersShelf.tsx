@@ -32,7 +32,7 @@ export default function OffersShelf({ id, title, items, total }: { id: string; t
               {`مشاهده همه (${total.toLocaleString('fa-IR')}) `}
               <svg className="icon icon--mirror" aria-hidden="true" focusable="false"><use href="#i-chevron-right" /></svg>
             </Link>
-            <img className="offers__art" src="./assets/images/hero/offer.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+            <img className="offers__art" src="./assets/images/hero/small/offer.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
           </div>
           <ul className="offers__list">
             <ProductGrid items={items} />

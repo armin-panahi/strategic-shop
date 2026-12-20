@@ -73,7 +73,7 @@ export function CartPage({ checkout = false }: { checkout?: boolean }) {
             </div>}
             <ul>{view.rows.map(row => (
               <li className="basket-row" key={row.product.id}>
-                {row.art ? <img src={`./assets/images/products/${row.art}.webp`} alt="" /> : <span>{row.product.emoji}</span>}
+                {row.art ? <img src={`./assets/images/products/small/${row.art}.webp`} alt="" /> : <span>{row.product.emoji}</span>}
                 <div>
                   <Link to="/product/$productId" params={{ productId: String(row.product.id) }} search={{}}>{row.product.name}</Link>
                   <p>{row.product.unit} · {money(row.price)}</p>

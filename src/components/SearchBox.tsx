@@ -28,7 +28,7 @@ function Suggestion({ item, close }: { item: ProductItem; close: () => void }) {
   return (
     <li className="suggestion">
       <Link to="/product/$productId" params={{ productId: String(product.id) }} search={{}} onClick={close}>
-        {art ? <img src={`./assets/images/products/${art}.webp`} width="56" height="56" alt="" /> :
+        {art ? <img src={`./assets/images/products/small/${art}.webp`} width="56" height="56" alt="" /> :
           <span aria-hidden="true">{product.emoji}</span>}
         <span>
           <strong>{product.name}</strong> <small>{product.unit}</small>

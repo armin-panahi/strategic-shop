@@ -2,7 +2,6 @@ import { lazyRouteComponent, createHashHistory, createRootRoute, createRoute, cr
 import { parseFilters, parseSort, type Filters, type PriceSort } from './catalog/sort-products';
 import Layout from './components/Layout';
 import HomePage from './components/pages/HomePage';
-import PlpPage from './components/pages/PlpPage';
 import NotFound from './components/pages/NotFound';
 
 const rootRoute = createRootRoute({
@@ -20,7 +19,7 @@ const homeRoute = createRoute({
   validateSearch: (search: Record<string, unknown>): { category?: string } =>
     typeof search.category === 'string' && search.category ? { category: search.category } : {},
 });
-const plpRoute = createRoute({ getParentRoute: () => rootRoute, path: '/plp/$carouselId', component: PlpPage });
+const plpRoute = createRoute({ getParentRoute: () => rootRoute, path: '/plp/$carouselId', component: lazyRouteComponent(() => import('./components/pages/PlpPage')) });
 const productRoute = createRoute({ getParentRoute: () => rootRoute, path: '/product/$productId', component: lazyRouteComponent(() => import('./components/pages/ProductPage')) });
 const recentRoute = createRoute({
   getParentRoute: () => rootRoute, path: '/recent',

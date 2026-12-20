@@ -1,10 +1,13 @@
+import { lazy, Suspense } from 'react';
 import { showsCatalog } from '../../catalog/sort-products';
 import { useSearch } from '@tanstack/react-router';
 import { useCatalog } from '../../hooks/useCatalog';
 import { selectionView } from '../../features/products/selection';
 import Home from '../Home';
-import Catalog from '../Catalog';
+import LoadingSkeleton from '../LoadingSkeleton';
 import LoadStatus from '../LoadStatus';
+
+const Catalog = lazy(() => import('../Catalog'));
 
 export default function HomePage() {
   const state = useCatalog();
@@ -16,11 +19,11 @@ export default function HomePage() {
   const model = state.data;
   const category = slug ? model.categoryBySlug.get(slug) : undefined;
   if (showsCatalog(search) && !q && !category) {
-    return <Catalog correction={null} title="همه کالاها" items={[...model.items.values()]} />;
+    return <Suspense fallback={<LoadingSkeleton />}><Catalog correction={null} title="همه کالاها" items={[...model.items.values()]} /></Suspense>;
   }
   if (q || category) {
     const result = selectionView(model, category?.id ?? null, q);
-    return <Catalog correction={result.correction} title={result.title} category={category} items={result.items} />;
+    return <Suspense fallback={<LoadingSkeleton />}><Catalog correction={result.correction} title={result.title} category={category} items={result.items} /></Suspense>;
   }
   return (
     <>

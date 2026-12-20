@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { startTransition, createContext, useContext, useEffect, useState } from 'react';
 import type { LoadState, ShopModel } from '../types';
 import { loadApiData } from '../api/load';
 import { errorState } from '../api/error-state';
@@ -22,7 +22,7 @@ export function useCatalog(): CatalogState {
         if (ignore) return;
         const catalog = buildModel(data);
         useCartStore.getState().setCatalog(catalog.items);
-        setState({ status: data.products.length ? 'success' : 'empty', data: catalog });
+        startTransition(() => setState({ status: data.products.length ? 'success' : 'empty', data: catalog }));
       })
       .catch((error: unknown) => {
         if (ignore) return;

@@ -10,7 +10,7 @@ export default function Promos({ promos }: { promos: readonly Promo[] }) {
         const [art, width, height] = bannerArt(promo.text);
         return <StoreLink className="banner" key={promo.href + promo.text} href={promo.href}>
           <span>{stripEmoji(promo.text)}<small>مشاهده محصولات ←</small></span>
-          <img src={`./assets/images/hero/${art}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
+          <img src={`./assets/images/hero/small/${art}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
         </StoreLink>;
       })}
     </section>

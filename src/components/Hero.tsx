@@ -25,12 +25,12 @@ export default function Hero({ model }: { model: ShopModel }) {
         </div>
         <div className="hero__stage">
           <span className="hero__disc" aria-hidden="true" />
-          <img className="hero__item hero__item--broccoli" src="./assets/images/hero/broccoli.webp" alt="کلم بروکلی" width="560" height="559" decoding="async" />
-          <img className="hero__item hero__item--carrot" src="./assets/images/hero/carrot.webp" alt="هویج" width="357" height="560" decoding="async" />
-          <img className="hero__item hero__item--pepper" src="./assets/images/hero/pepper.webp" alt="فلفل دلمه‌ای" width="502" height="560" decoding="async" />
-          <img className="hero__item hero__item--tomato" src="./assets/images/hero/tomato.webp" alt="گوجه‌فرنگی" width="541" height="560" fetchPriority="high" decoding="async" />
-          <img className="hero__item hero__item--orange" src="./assets/images/hero/orange.webp" alt="پرتقال تامسون" width="560" height="466" decoding="async" />
-          <img className="hero__item hero__item--strawberry" src="./assets/images/hero/strawberry.webp" alt="توت‌فرنگی" width="518" height="560" decoding="async" />
+          <img className="hero__item hero__item--broccoli" src="./assets/images/hero/small/broccoli.webp" alt="کلم بروکلی" width="560" height="559" decoding="async" />
+          <img className="hero__item hero__item--carrot" src="./assets/images/hero/small/carrot.webp" alt="هویج" width="357" height="560" decoding="async" />
+          <img className="hero__item hero__item--pepper" src="./assets/images/hero/small/pepper.webp" alt="فلفل دلمه‌ای" width="502" height="560" decoding="async" />
+          <img className="hero__item hero__item--tomato" src="./assets/images/hero/small/tomato.webp" alt="گوجه‌فرنگی" width="541" height="560" fetchPriority="high" decoding="async" />
+          <img className="hero__item hero__item--orange" src="./assets/images/hero/small/orange.webp" alt="پرتقال تامسون" width="560" height="466" decoding="async" />
+          <img className="hero__item hero__item--strawberry" src="./assets/images/hero/small/strawberry.webp" alt="توت‌فرنگی" width="518" height="560" decoding="async" />
           {tag && <StoreLink className="hero__tag" href={offers ? `#${shelfElementId(offers.id)}` : '#categories'}>
             <span className="hero__tag-name">{tag.product.name}، {tag.product.unit}</span>
             <span className="hero__tag-row">
@@ -47,7 +47,7 @@ export default function Hero({ model }: { model: ShopModel }) {
           <p className="hero__promo-note">{stripEmoji(side.text)}</p>
           {side.cta && <StoreLink className="btn btn--green" href={side.cta.href}>{stripEmoji(side.cta.label)}</StoreLink>}
         </div>
-        <img className="hero__promo-art" src={`./assets/images/hero/${art}.webp`} alt="" width={width} height={height} decoding="async" />
+        <img className="hero__promo-art" fetchPriority="high" src={`./assets/images/hero/small/${art}.webp`} alt="" width={width} height={height} decoding="async" />
       </div>
     </section>
   );

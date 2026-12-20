@@ -22,7 +22,7 @@ function ProductCard({ item, catalog, onForget, reason }: ProductCardProps) {
         <FavoriteButton product={product} />
         <Link to="/product/$productId" params={{ productId: String(product.id) }} search={{}}>
           <div className="pic">
-            {art ? <img src={`./assets/images/products/${art}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" /> :
+            {art ? <img src={`./assets/images/products/small/${art}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" /> :
               <span className="pic__empty"><svg className="icon" aria-hidden="true"><use href="#i-bag" /></svg></span>}
             {!soldOut && percent > 0 &&
               <span className="badge">{percent.toLocaleString('fa-IR')}٪<span className="sr-only"> تخفیف</span></span>}

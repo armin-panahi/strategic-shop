@@ -1,7 +1,6 @@
 import { useLocation } from '@tanstack/react-router';
 import DeliveryNav from './DeliveryNav';
 import type { ShopData } from '../types';
-import CardQuantityControls from './CardQuantityControls';
 import CartMenu from './CartMenu';
 import { stripEmoji } from './shop-content';
 import { useCartStore } from '../hooks/useCartStore';
@@ -48,7 +47,6 @@ export default function Header({ categories, categoryId, productCount, query, on
           <MainNav menu={shop.menu} categories={categories} categoryId={categoryId} />
         </div>
       </header>
-      <CardQuantityControls />
     </>
   );
 }

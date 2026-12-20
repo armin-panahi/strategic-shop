@@ -41,7 +41,6 @@ All pages share this layout. The router mounts the selected page at `Outlet`.
 StrictMode → App → RouterProvider → Layout → CatalogContext.Provider
   ├── IconSprite → SpriteShop, SpriteContact, SpriteUi
   ├── Header
-  │   ├── CardQuantityControls → QuantityControl (portals into mounted cards)
   │   ├── Brand → Logo → LogoBody, LogoFrame
   │   ├── SearchBox
   │   ├── CartMenu → CartPanel → QuantityControl, Amount (populated cart)
@@ -53,7 +52,7 @@ StrictMode → App → RouterProvider → Layout → CatalogContext.Provider
   └── Footer → FooterAbout, CategoryLink, StoreLink
 ```
 
-The branches below start at the same outlet. In each product grid, `ProductGrid → ProductCard → ProductPurchase` displays the add button and registers a target for the header’s quantity control. Each title links to the corresponding product page.
+The branches below start at the same outlet. In each product grid, `ProductGrid → ProductCard → ProductPurchase` switches between the add button and QuantityControl based on cart membership. Each title links to the corresponding product page.
 
 ```text
 Outlet → HomePage

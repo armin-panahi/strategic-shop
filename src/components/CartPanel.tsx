@@ -28,7 +28,7 @@ export default function CartPanel() {
         <ul className="mini__list">
           {view.rows.map(row => (
             <li className="mini-item" key={row.product.id}>
-              <div className="mini-item__pic">{row.art && <img src={`./assets/images/products/${row.art}.webp`} alt="" />}</div>
+              <div className="mini-item__pic">{row.art && <img src={`./assets/images/products/small/${row.art}.webp`} alt="" />}</div>
               <div className="mini-item__body">
                 <h3 className="mini-item__name">{row.product.name}</h3>
                 <div className="mini-item__row">
