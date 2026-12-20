@@ -23,7 +23,7 @@ export default function Recommendations(props: Props) {
   const title = placement === 'home' ? 'پیشنهاد برای شما' : placement === 'cart' ? 'کنار خریدتان' :
     props.current.soldOut ? 'گزینه‌های موجود در همین دسته' : 'کالاهای مشابه';
   return (
-    <section className="recommendations" aria-labelledby="recommendations-title">
+    <section className="recommendations" data-placement={placement} aria-labelledby="recommendations-title">
       <div className="sec-head">
         <h2 id="recommendations-title">{title}</h2>
         {category && <CategoryLink category={category} active={false}>مشاهده همه ←</CategoryLink>}

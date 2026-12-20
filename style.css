@@ -2082,6 +2082,34 @@ main > .back-bar + * { margin-top: 1rem; }
 @media (min-width: 56rem) {
   .recommendations .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (min-width: 60rem) {
+  .recommendations[data-placement="home"] {
+    padding: 1.25rem;
+    border-radius: var(--panel);
+    background: linear-gradient(180deg, var(--green-soft), transparent);
+  }
+  .recommendations[data-placement="home"] h2 {
+    margin-inline: auto;
+    gap: 1rem;
+    color: var(--brand-ink);
+  }
+  .recommendations[data-placement="home"] h2::before,
+  .recommendations[data-placement="home"] h2::after {
+    content: "";
+    width: 3rem;
+    height: 1px;
+    background: currentColor;
+    opacity: .3;
+  }
+  .recommendations[data-placement="home"] .grid {
+    grid-template-columns: repeat(auto-fit, min(13.5rem, calc((100% - 2.25rem) / 4)));
+    justify-content: center;
+  }
+  .recommendations[data-placement="home"] .pick-reason {
+    align-self: flex-start;
+    border-radius: var(--radius-pill);
+  }
+}
 @media (max-width: 39.99rem) {
   .recommendations .sec-head h2 { font-size: var(--text-body); }
 }
