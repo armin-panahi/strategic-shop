@@ -166,3 +166,47 @@ test('recent products keep the last twenty distinct visits', () => {
   assert.equal(ids[0], 25);
   assert.equal(ids.at(-1), 6);
 });
+
+test('personalized picks favor similar items, excluding recent, unavailable and cart items', async () => {
+  const { recommendations } = await load('features/products/recommendations');
+  const catalog = recommendationCatalog();
+  const context = { placement: 'home', items: catalog, favorites: [], recent: [], cart: [] };
+  assert.deepEqual(recommendations(context), []);
+  const picks = recommendations({ ...context, recent: [1], cart: [2] });
+  assert.deepEqual(picks.map(p => p.item.product.id), [3, 5]);
+  assert.equal(recommendations({ ...context, favorites: [1] })[0].item.product.id, 1);
+});
+
+function recommendationCatalog() {
+  const names = ['شیر کم چرب', 'شیر پرچرب', 'پنیر', 'ماست', 'بیسکویت', 'میگو'];
+  return new Map(names.map((name, i) => [i + 1, {
+    product: { id: i + 1, name, categoryId: i < 4 ? 1 : 2, tags: [] },
+    price: 50000, percent: 0, stock: i === 3 ? 0 : 2, soldOut: i === 3,
+  }]));
+}
+
+test('related products prioritize matching names and exclude the current item', async () => {
+  const { recommendations } = await load('features/products/recommendations');
+  const catalog = recommendationCatalog();
+  const picks = recommendations({ placement: 'product', items: catalog, current: catalog.get(1),
+    favorites: [], recent: [], cart: [] });
+  assert.deepEqual(picks.map(p => p.item.product.id), [2, 3]);
+});
+
+test('cart recommends complementary products only until added', async () => {
+  const { recommendations } = await load('features/products/recommendations');
+  const context = { placement: 'cart', items: recommendationCatalog(), favorites: [], recent: [], cart: [1] };
+  assert.deepEqual(recommendations(context).map(p => p.item.product.id), [5]);
+  assert.deepEqual(recommendations({ ...context, cart: [1, 5, 2] }), []);
+});
+
+test('home retains browsing interests alongside multiple cart pairings', async () => {
+  const { recommendations } = await load('features/products/recommendations');
+  const catalog = recommendationCatalog();
+  for (const [id, name] of [[7, 'موز'], [8, 'شکلات'], [9, 'قهوه']]) {
+    catalog.set(id, { ...catalog.get(5), product: { id, name, categoryId: 3, tags: [] }, percent: 30 });
+  }
+  const picks = recommendations({ placement: 'home', items: catalog, favorites: [], recent: [1], cart: [1] });
+  assert.equal(picks.length, 4);
+  assert.equal(picks.filter(pick => pick.paired).length, 2);
+});

@@ -1,3 +1,4 @@
+import Recommendations from './Recommendations';
 import { useRecentItems } from '../hooks/useRecent';
 import type { Category, ShopModel } from '../types';
 import { homeShelves, shelfElementId } from '../catalog/home-shelves';
@@ -21,6 +22,7 @@ export default function Home({ model, categories, categoryId }: HomeProps) {
       <Hero model={model} />
       <CategoryNav offersId={offers && shelfElementId(offers.id)} categoryId={categoryId} categories={categories} />
       {shelves.slice(0, 1)}
+      <Recommendations model={model} placement="home" />
       <Promos promos={model.home.promos} />
       {recent.length > 0 && <CategoryShelf recent id="recent" title="بازدیدهای اخیر" emoji="🕘"
         items={recent.slice(0, 8)} total={recent.length} />}

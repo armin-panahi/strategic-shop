@@ -8,10 +8,11 @@ import type { ProductItem } from '../types';
 type ProductCardProps = {
   item: ProductItem;
   catalog: boolean;
+  reason?: string;
   onForget?: (id: number) => void;
 };
 
-function ProductCard({ item, catalog, onForget }: ProductCardProps) {
+function ProductCard({ item, catalog, onForget, reason }: ProductCardProps) {
   const Heading = catalog ? 'h2' : 'h3';
   const { product, price, oldPrice, percent, soldOut, art } = item;
   const add = useCartStore((state) => state.add);
@@ -29,6 +30,7 @@ function ProductCard({ item, catalog, onForget }: ProductCardProps) {
           <Heading className="product-title">{product.name}</Heading>
         </Link>
         <p className="unit">{product.unit}</p>
+        {reason && <p className="pick-reason">{reason}</p>}
         <div className="buy">
           <p className="price">
             {percent > 0 && <del><span className="sr-only">قیمت قبلی: </span>{oldPrice.toLocaleString('fa-IR')}</del>}

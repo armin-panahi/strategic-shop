@@ -8,7 +8,7 @@ import { qtyOf } from '../../features/cart/cart';
 import type { ProductItem } from '../../types';
 import CategoryLink from '../CategoryLink';
 import QuantityControl from '../QuantityControl';
-import ProductGrid from '../ProductGrid';
+import Recommendations from '../Recommendations';
 import LoadStatus from '../LoadStatus';
 import './ProductPage.css';
 
@@ -72,9 +72,6 @@ export default function ProductPage() {
   );
   const { product, soldOut, stock } = item;
   const category = model.categoryById.get(product.categoryId);
-  const related = (model.itemsByCategory.get(product.categoryId) ?? [])
-    .filter(other => other.product.id !== product.id && !other.soldOut)
-    .slice(0, 4);
   return (
     <div className="detail" key={product.id}>
       <nav className="detail-path" aria-label="مسیر صفحه">
@@ -98,13 +95,7 @@ export default function ProductPage() {
           {soldOut ? <p>این کالا در حال حاضر قابل سفارش نیست.</p> : <Purchase item={item} />}
         </div>
       </article>
-      {related.length > 0 && <section className="detail-related" aria-labelledby="related-title">
-        <div className="sec-head">
-          <h2 id="related-title">{soldOut ? 'جایگزین‌های موجود' : 'کالاهای هم‌دسته'}</h2>
-          {category && <CategoryLink category={category} active={false}>مشاهده همه ←</CategoryLink>}
-        </div>
-        <ul className="grid"><ProductGrid items={related} /></ul>
-      </section>}
+      <Recommendations model={model} placement="product" current={item} />
     </div>
   );
 }

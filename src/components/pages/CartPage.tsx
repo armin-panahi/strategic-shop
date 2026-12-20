@@ -1,3 +1,4 @@
+import Recommendations from '../Recommendations';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useCatalog } from '../../hooks/useCatalog';
@@ -88,6 +89,7 @@ export function CartPage({ checkout = false }: { checkout?: boolean }) {
         </div>
         <Summary view={view} shop={state.data.shop} checkout={checkout} />
       </div>
+      {!checkout && <Recommendations model={state.data} placement="cart" />}
     </div>
   );
 }

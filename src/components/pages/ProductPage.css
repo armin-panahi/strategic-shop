@@ -9,7 +9,7 @@
   font-size: var(--text-label);
   color: var(--muted);
 }
-.detail-path a, .detail-related a:not(.card a) { color: var(--brand-ink); font-weight: 700; }
+.detail-path a { color: var(--brand-ink); font-weight: 700; }
 .detail-path a::after { content: "/"; margin-inline-start: var(--space-2); color: var(--muted); }
 .detail-main {
   display: grid;
@@ -84,11 +84,6 @@ button.detail-photo { cursor: zoom-in; }
 .detail-buy .stepper__btn { width: var(--control); height: var(--control); }
 .detail-discount { font-size: var(--text-caption); color: var(--muted); }
 .detail-discount b { border-radius: 2rem; background: var(--red); color: white; padding-inline: .5rem; }
-.detail-related { margin-top: var(--space-6); }
-.detail-related .sec-head > a { font-size: var(--text-label); }
-@media (min-width: 56rem) {
-  .detail-related .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @media (max-width: 48rem) {
   .detail-main { grid-template-columns: 1fr; }
   .detail-photo { height: clamp(12rem, 54vw, 18rem); }
@@ -109,5 +104,4 @@ button.detail-photo { cursor: zoom-in; }
   .detail-buy .btn { padding-inline: .75rem; font-size: var(--text-label); }
   .detail-buy strong { font-size: 1.125rem; }
   .detail-discount { gap: .25rem; font-size: .75rem; }
-  .detail-related h2 { font-size: var(--text-body); }
 }
