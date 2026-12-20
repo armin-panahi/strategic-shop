@@ -62,7 +62,6 @@
     grid-template-columns: minmax(0,1fr) auto auto auto;
     grid-template-rows: 3.25rem 2.875rem 3.25rem; column-gap: .15rem;
   }
-  .site-header:not(:has(.logo:focus-visible, .theme-toggle:focus-visible, .bar > .favorites-link:focus-visible, .is-open, .menu-toggle:checked)) { top: -3.25rem; }
   .bar .logo b { font-size: 1.65rem; }
   .bar .logo svg { width: 2rem; height: 2rem; }
   .bar .search { padding: 0; }
