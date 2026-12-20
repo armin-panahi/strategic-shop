@@ -6,30 +6,37 @@ import type { ProductItem } from '../types';
 
 type ProductCardProps = {
   item: ProductItem;
+  catalog: boolean;
 };
 
-function ProductCard({ item }: ProductCardProps) {
+function ProductCard({ item, catalog }: ProductCardProps) {
+  const Heading = catalog ? 'h2' : 'h3';
   const { product, price, oldPrice, percent, soldOut, art } = item;
   const add = useCartStore((state) => state.add);
   return (
     <li className={soldOut ? 'card card--out' : 'card'}>
       <article className="card__body">
-        <div className="pic">
-          {art && <img src={`./assets/images/products/${art}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" />}
-          {soldOut ? <span className="badge badge--out">ناموجود</span> : percent > 0 &&
-            <span className="badge">{percent.toLocaleString('fa-IR')}٪<span className="sr-only"> تخفیف</span></span>}
-        </div>
-        <h3><Link to="/product/$productId" params={{ productId: String(product.id) }} search={{}}>{product.name}</Link></h3>
+        <Link to="/product/$productId" params={{ productId: String(product.id) }} search={{}}>
+          <div className="pic">
+            {art ? <img src={`./assets/images/products/${art}.webp`} alt="" width={600} height={600} loading="lazy" decoding="async" /> :
+              <span className="pic__empty"><svg className="icon" aria-hidden="true"><use href="#i-bag" /></svg></span>}
+            {!soldOut && percent > 0 &&
+              <span className="badge">{percent.toLocaleString('fa-IR')}٪<span className="sr-only"> تخفیف</span></span>}
+          </div>
+          <Heading className="product-title">{product.name}</Heading>
+        </Link>
         <p className="unit">{product.unit}</p>
         <div className="buy">
           <p className="price">
             {percent > 0 && <del><span className="sr-only">قیمت قبلی: </span>{oldPrice.toLocaleString('fa-IR')}</del>}
-            <strong>{price.toLocaleString('fa-IR')} تومان</strong>
+            <strong>{price.toLocaleString('fa-IR')} <small>تومان</small></strong>
           </p>
           <div className="buy__control" data-id={product.id}>
-            <ProductPurchase item={item}>
-              <button className="add" type="button" disabled={soldOut} onClick={() => add(product.id)} aria-label={`افزودن ${product.name} به سبد خرید`}>+</button>
-            </ProductPurchase>
+            {soldOut ? <span className="unavailable">فعلاً ناموجود</span> : <ProductPurchase item={item}>
+              <button className="add" type="button" onClick={() => add(product.id)} aria-label={`افزودن ${product.name} به سبد خرید`}>
+                <svg className="icon" aria-hidden="true"><use href="#i-plus" /></svg>افزودن
+              </button>
+            </ProductPurchase>}
           </div>
         </div>
       </article>

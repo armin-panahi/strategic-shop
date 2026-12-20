@@ -2,7 +2,7 @@ import { useLocation, useNavigate, useParams, useSearch } from '@tanstack/react-
 import type { ShopModel } from '../types';
 
 export function useShopNavigation(model: ShopModel) {
-  const { q = '', category, sort } = useSearch({ strict: false });
+  const { q = '', category, sort, available, sale } = useSearch({ strict: false });
   const { carouselId } = useParams({ strict: false });
   const pathname = useLocation({ select: (location) => location.pathname });
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ export function useShopNavigation(model: ShopModel) {
       return;
     }
     const scope = selectedCategory ? { category: selectedCategory.slug } : {};
-    void navigate({ to: '.', search: { ...scope, ...(sort ? { sort } : {}), ...updatedQuery }, replace: Boolean(q), resetScroll: false });
+    void navigate({ to: '.', search: { ...scope, ...(available ? { available } : {}), ...(sale ? { sale } : {}), ...(sort ? { sort } : {}), ...updatedQuery }, replace: Boolean(q), resetScroll: false });
   }
   return {
     query: q, search, onHome: pathname === '/' && !q && !selectedCategory,
