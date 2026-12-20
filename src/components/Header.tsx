@@ -1,3 +1,4 @@
+import { useLocation } from '@tanstack/react-router';
 import DeliveryNav from './DeliveryNav';
 import type { ShopData } from '../types';
 import CardQuantityControls from './CardQuantityControls';
@@ -21,6 +22,7 @@ type HeaderProps = CategoryListProps & {
 };
 
 export default function Header({ categories, categoryId, productCount, query, onSearch, shop, onHome }: HeaderProps) {
+  const path = useLocation({ select: location => location.pathname });
   const count = useCartStore((state) => cartCount(state.lines));
   return (
     <>
@@ -39,7 +41,7 @@ export default function Header({ categories, categoryId, productCount, query, on
       <header className="site-header">
         <div className="bar">
           <Brand />
-          <SearchBox productCount={productCount} query={query} onSearch={onSearch} />
+          <SearchBox key={path} path={path} categoryId={categoryId} productCount={productCount} query={query} onSearch={onSearch} />
           <DeliveryNav count={count} home={onHome} />
           <CartMenu key={`${categoryId}:${query}:${onHome}`} count={count}><CartPanel /></CartMenu>
           <ThemeToggle />

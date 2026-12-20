@@ -35,13 +35,13 @@ export default function CartMenu({ count, children }: Props) {
       onPointerEnter={event => { if (event.pointerType === 'mouse' && !open) onMode('hover'); }}
       onPointerLeave={() => { if (mode === 'hover') onMode('closed'); }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) onMode('closed'); }}>
-      <button className="cart" id="cart-btn" ref={button} type="button" aria-label={`سبد خرید، ${label} کالا`}
+      <button className="cart" id="cart-btn" ref={button} type="button"
         aria-expanded={open} aria-controls="cart-panel" onClick={() => onMode(mode === 'pinned' ? 'closed' : 'pinned')}>
-        <span aria-hidden="true">
+        <span>
           <svg className="icon" aria-hidden="true" focusable="false"><use href="#i-cart" /></svg>
-          <span className="cart-txt">سبد خرید</span>
+          <span className="cart-txt" aria-hidden="true">سبد خرید</span><span className="sr-only">سبد خرید </span>
         </span>
-        <b id="cart-count" aria-hidden="true">{label}</b>
+        <b id="cart-count">{label}</b><span className="sr-only"> کالا</span>
       </button>
       {mode === 'pinned' && <button className="drawer-close" type="button" aria-label="بستن سبد خرید"
         onClick={() => { onMode('closed'); button.current?.focus(); }}>×</button>}

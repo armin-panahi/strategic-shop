@@ -22,3 +22,12 @@ export function sortProducts(items: readonly ProductItem[], sort: PriceSort): re
     return 0;
   });
 }
+
+export function catalogResults(
+  items: readonly ProductItem[],
+  { available, sale, sort = 'default' }: { available?: boolean; sale?: boolean; sort?: PriceSort },
+) {
+  return sortProducts(items.filter(item =>
+    (!available || !item.soldOut) && (!sale || item.percent > 0)
+  ), sort);
+}

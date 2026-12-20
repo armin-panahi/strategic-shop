@@ -1,4 +1,4 @@
-import { parseSort, sortLabels, sortProducts } from '../catalog/sort-products';
+import { parseSort, sortLabels, catalogResults } from '../catalog/sort-products';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import type { Category, ProductItem } from '../types';
 import ProductGrid from './ProductGrid';
@@ -6,11 +6,10 @@ import ProductGrid from './ProductGrid';
 type CatalogProps = { title: string; category?: Category | undefined; items: readonly ProductItem[] };
 
 export default function Catalog({ title, category, items }: CatalogProps) {
-  const { sort = 'default', available, sale } = useSearch({ strict: false });
+  const filters = useSearch({ strict: false });
+  const { sort = 'default', available, sale } = filters;
   const navigate = useNavigate();
-  const results = sortProducts(items.filter(item =>
-    (!available || !item.soldOut) && (!sale || item.percent > 0)
-  ), sort);
+  const results = catalogResults(items, filters);
   function update(options: { sort?: typeof sort; available?: boolean; sale?: boolean }) {
     void navigate({ to: '.', search: prev => ({ ...prev, ...options }), resetScroll: false });
   }

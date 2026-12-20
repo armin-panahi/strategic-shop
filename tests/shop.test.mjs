@@ -67,3 +67,11 @@ test('sort keeps unavailable products last without mutating input', () => {
   }
   assert.equal(source[0], unavailable);
 });
+
+test('live results combine availability, sale and price order', async () => {
+  const { catalogResults } = await load('catalog/sort-products');
+  const cheap = { ...milk, price: 25000 };
+  const items = [milk, { ...milk, percent: 0 }, cheap, { ...milk, soldOut: true }];
+  assert.deepEqual(catalogResults(items, { available: true, sale: true, sort: 'price' }), [cheap, milk]);
+  assert.equal(catalogResults(items, {}).length, 4);
+});
