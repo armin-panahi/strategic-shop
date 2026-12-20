@@ -1,3 +1,4 @@
+import Filters from './Filters';
 import { parseSort, sortLabels, catalogResults } from '../catalog/sort-products';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import type { Category, ProductItem } from '../types';
@@ -10,7 +11,7 @@ export default function Catalog({ correction, title, category, items }: CatalogP
   const { sort = 'default', available, sale } = filters;
   const navigate = useNavigate();
   const results = catalogResults(items, filters);
-  function update(options: { q?: string; sort?: typeof sort; available?: boolean; sale?: boolean }) {
+  function update(options: { q?: string; sort?: typeof sort; available?: boolean; sale?: boolean; discount?: number }) {
     void navigate({ to: '.', search: prev => ({ ...prev, ...options }), resetScroll: false });
   }
   return (
@@ -36,14 +37,12 @@ export default function Catalog({ correction, title, category, items }: CatalogP
             </select>
           </label>
           <label><input type="checkbox" checked={Boolean(available)} onChange={() => update({ available: !available })} />فقط موجود</label>
-          <label><input type="checkbox" checked={Boolean(sale)} onChange={() => update({ sale: !sale })} />تخفیف‌دار</label>
+          <label><input type="checkbox" checked={Boolean(sale || filters.discount)} onChange={() => update({ sale: !sale && !filters.discount, discount: 0 })} />تخفیف‌دار</label>
         </div>
+        <Filters items={items} category={category} />
         {results.length ? <ul className="grid"><ProductGrid items={results} catalog /></ul> :
           <div className="state">
-            {items.length ? <>
-              <p>کالایی با این فیلترها پیدا نشد.</p>
-              <button type="button" className="btn btn--green" onClick={() => update({ available: false, sale: false })}>حذف فیلترها</button>
-            </> : <p>کالایی پیدا نشد. عبارت دیگری را جست‌وجو کنید.</p>}
+            {items.length ? <p>کالایی با این فیلترها پیدا نشد.</p> : <p>کالایی پیدا نشد. عبارت دیگری را جست‌وجو کنید.</p>}
           </div>}
       </section>
     </>

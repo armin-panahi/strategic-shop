@@ -7,12 +7,15 @@ import LoadStatus from '../LoadStatus';
 
 export default function HomePage() {
   const state = useCatalog();
-  const { q = '', category: slug } = useSearch({ from: '/' });
+  const { q = '', category: slug, all } = useSearch({ from: '/' });
   if (state.status !== 'success' && state.status !== 'empty') {
     return <LoadStatus state={state} onRetry={state.retry}>{null}</LoadStatus>;
   }
   const model = state.data;
   const category = slug ? model.categoryBySlug.get(slug) : undefined;
+  if (all && !q && !category) {
+    return <Catalog correction={null} title="همه کالاها" items={[...model.items.values()]} />;
+  }
   if (q || category) {
     const result = selectionView(model, category?.id ?? null, q);
     return <Catalog correction={result.correction} title={result.title} category={category} items={result.items} />;

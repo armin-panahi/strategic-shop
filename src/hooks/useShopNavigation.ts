@@ -2,7 +2,7 @@ import { useLocation, useNavigate, useParams, useSearch } from '@tanstack/react-
 import type { ShopModel } from '../types';
 
 export function useShopNavigation(model: ShopModel) {
-  const { q = '', category } = useSearch({ strict: false });
+  const { q = '', category, all } = useSearch({ strict: false });
   const { carouselId, productId } = useParams({ strict: false });
   const pathname = useLocation({ select: (location) => location.pathname });
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ export function useShopNavigation(model: ShopModel) {
     if (productId) return model.items.get(Number(productId))?.product.name ?? 'محصول';
     if (q) return 'جستجوی «' + q + '»';
     if (carouselId) return section?.title ?? 'فهرست محصولات';
-    if (pathname === '/') return selectedCategory?.name;
+    if (pathname === '/') return selectedCategory?.name ?? (all ? 'همه کالاها' : undefined);
     return 'صفحه پیدا نشد';
   }
   function search(text: string) {
@@ -35,7 +35,7 @@ export function useShopNavigation(model: ShopModel) {
   }
   return {
     pageTitle: title(),
-    query: q, search, onHome: pathname === '/' && !q && !selectedCategory,
+    query: q, search, onHome: pathname === '/' && !q && !all && !selectedCategory,
     categoryId: section?.source === 'offers' ? 0 : section?.categoryId ?? selectedCategory?.id ?? null,
   };
 }

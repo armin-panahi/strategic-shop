@@ -1,5 +1,5 @@
 import { lazyRouteComponent, createHashHistory, createRootRoute, createRoute, createRouter, RouterProvider } from '@tanstack/react-router';
-import { parseSort, type PriceSort } from './catalog/sort-products';
+import { parseFilters, parseSort, type Filters, type PriceSort } from './catalog/sort-products';
 import Layout from './components/Layout';
 import HomePage from './components/pages/HomePage';
 import PlpPage from './components/pages/PlpPage';
@@ -8,11 +8,11 @@ import NotFound from './components/pages/NotFound';
 const rootRoute = createRootRoute({
   component: Layout,
   notFoundComponent: NotFound,
-  validateSearch: (search: Record<string, unknown>): { q?: string; sort?: PriceSort; available?: boolean; sale?: boolean } => ({
+  validateSearch: (search: Record<string, unknown>): Filters & { q?: string; sort?: PriceSort; all?: boolean } => ({
     ...(typeof search.q === 'string' && search.q.trim() ? { q: search.q } : {}),
     ...(search.sort ? { sort: parseSort(search.sort) } : {}),
-    ...(search.available === true ? { available: true } : {}),
-    ...(search.sale === true ? { sale: true } : {}),
+    ...parseFilters(search),
+    ...(search.all === true ? { all: true } : {}),
   }),
 });
 const homeRoute = createRoute({

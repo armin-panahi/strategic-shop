@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import StoreLink from './StoreLink';
 import CategoryLink, { type CategoryListProps } from './CategoryLink';
 import type { CSSProperties } from 'react';
@@ -31,6 +32,7 @@ export default function CategoryNav({ categories, categoryId, offersId, menu = f
     <section id="categories" aria-labelledby="categories-t">
       <div className="sec-head">
         <h2 id="categories-t">دسته‌بندی‌ها</h2>
+        <Link className="catalog__count" to="/" search={{ all: true }}>همه کالاها ←</Link>
         {offersId && <StoreLink className="offers-shortcut" href={`#${offersId}`}>پیشنهاد ویژه ←</StoreLink>}
       </div>
       <ul className="cats">

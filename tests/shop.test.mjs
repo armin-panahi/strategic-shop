@@ -126,3 +126,22 @@ test('ambiguous words, numbers and unrelated terms are not guessed', () => {
     assert.deepEqual(searchProducts(groceryIndex, term), { items: [], correction: null });
   }
 });
+
+test('combined price, category and discount filters use final prices and inclusive limits', async () => {
+  const { catalogResults } = await load('catalog/sort-products');
+  const dairy = { ...milk, product: { ...milk.product, categoryId: 2 } };
+  const fruit = { ...dairy, product: { ...milk.product, categoryId: 1 }, price: 50000, percent: 20 };
+  const source = [fruit, dairy, { ...fruit, soldOut: true }, { ...dairy, percent: 9 }];
+  const filters = { minPrice: 32300, maxPrice: 50000, groups: [1, 2], discount: 15, available: true, sort: 'price' };
+  assert.deepEqual(catalogResults(source, filters), [dairy, fruit]);
+  assert.deepEqual(catalogResults(source, { ...filters, groups: [2] }), [dairy]);
+  assert.deepEqual(catalogResults(source, { ...filters, maxPrice: 32300 }), [dairy]);
+  assert.deepEqual(catalogResults(source, { ...filters, maxPrice: 0 }), []);
+});
+
+test('filter URL values reject invalid prices and categories', async () => {
+  const { parseFilters } = await load('catalog/sort-products');
+  assert.deepEqual(parseFilters({ minPrice: -1, maxPrice: 0, groups: [1, 1, -3, '2'], discount: 101 }),
+    { maxPrice: 0, groups: [1] });
+  assert.deepEqual(parseFilters({ minPrice: 500, maxPrice: 200, discount: 15 }), { minPrice: 500, discount: 15 });
+});
