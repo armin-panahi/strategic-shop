@@ -30,7 +30,7 @@ export default function CartMenu({ count, children }: Props) {
   }, [open, onMode]);
 
   return (
-    <div id="cart-wrap" ref={wrapper} className={open ? 'cart-wrap is-open' : 'cart-wrap'}
+    <div id="cart-wrap" data-mode={mode} ref={wrapper} className={open ? 'cart-wrap is-open' : 'cart-wrap'}
       onClick={event => { if (event.target instanceof Element && event.target.closest('a')) onMode('closed'); }}
       onPointerEnter={event => { if (event.pointerType === 'mouse' && !open) onMode('hover'); }}
       onPointerLeave={() => { if (mode === 'hover') onMode('closed'); }}
@@ -43,6 +43,8 @@ export default function CartMenu({ count, children }: Props) {
         </span>
         <b id="cart-count" aria-hidden="true">{label}</b>
       </button>
+      {mode === 'pinned' && <button className="drawer-close" type="button" aria-label="بستن سبد خرید"
+        onClick={() => { onMode('closed'); button.current?.focus(); }}>×</button>}
       {children}
     </div>
   );

@@ -1,7 +1,5 @@
 import { useDelivery } from '../../hooks/useDelivery';
 import { useRef, useState, type FormEvent } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { useCartStore } from '../../hooks/useCartStore';
 
 const fields = [
   { id: 'name', label: 'نام', autoComplete: 'name' },
@@ -20,8 +18,7 @@ export default function CheckoutPage() {
   const values = { ...contact, address };
   const [submitted, setSubmitted] = useState(false);
   const form = useRef<HTMLFormElement>(null);
-  const navigate = useNavigate();
-  const clear = useCartStore((s) => s.clear);
+  const [review, setReview] = useState(false);
   const errors = {
     name: values.name.trim() ? '' : 'نام خود را وارد کنید.',
     mobile: /^09[0-9]{9}$/.test(mobileDigits(values.mobile)) ? '' : 'شماره موبایل ۱۱ رقمی را با ۰۹ وارد کنید.',
@@ -34,29 +31,38 @@ export default function CheckoutPage() {
     const invalid = fields.find(({ id }) => errors[id]);
     if (invalid) {
       const input = form.current?.elements.namedItem(invalid.id);
-      if (input instanceof HTMLInputElement) input.focus();
+      if (input instanceof HTMLElement) input.focus();
       return;
     }
-    clear();
-    void navigate({ to: '/', search: {}, replace: true });
+    setReview(true);
+    requestAnimationFrame(() => document.getElementById("review")?.focus());
   }
 
   return (
-    <section className="bonus-page">
-      <h1>تسویه حساب</h1>
-      <form ref={form} onSubmit={submit} noValidate>
+    <section className="basket-box delivery-fields">
+      <h2>اطلاعات گیرنده</h2>
+      {review && !errors.address ? <div id="review" tabIndex={-1}>
+        <p>{values.name} · <bdi>{values.mobile}</bdi></p>
+        <p>{address}</p>
+        <p role="status">این پیش‌نمایش سفارش است. ثبت آنلاین و پرداخت هنوز فعال نیست.</p>
+        <button className="btn btn--outline" type="button" onClick={() => setReview(false)}>ویرایش اطلاعات</button>
+        <button className="btn btn--green" type="button" onClick={() => window.print()}>چاپ پیش‌نمایش</button>
+      </div> : <form id="delivery-form" ref={form} onSubmit={submit} noValidate>
         {fields.map(({ id, label, autoComplete }) => (
           <div className="checkout-field" key={id}>
             <label htmlFor={id}>{label}</label>
-            <input id={id} name={id} type={id === 'mobile' ? 'tel' : 'text'} autoComplete={autoComplete}
+            {id === 'address' ? <textarea id={id} rows={3} autoComplete={autoComplete} value={address}
+              required aria-invalid={submitted && Boolean(errors.address)}
+              aria-describedby={submitted && errors.address ? 'address-error' : undefined}
+              onChange={event => setAddress(event.target.value)} /> : <input id={id} name={id} type={id === 'mobile' ? 'tel' : 'text'} autoComplete={autoComplete}
               required value={values[id]} aria-invalid={submitted && Boolean(errors[id])}
               aria-describedby={submitted && errors[id] ? id + '-error' : undefined}
-              onChange={(event) => id === 'address' ? setAddress(event.currentTarget.value) : setContact({ ...contact, [id]: event.currentTarget.value })} />
+              onChange={(event) => setContact({ ...contact, [id]: event.currentTarget.value })} />}
             {submitted && errors[id] && <span id={id + '-error'} role="alert">{errors[id]}</span>}
           </div>
         ))}
-        <button className="btn btn--green" type="submit">ثبت سفارش</button>
-      </form>
+        <p>در مرحله بعد می‌توانید پیش‌نمایش سفارش را بررسی و چاپ کنید. ثبت آنلاین فعال نیست.</p>
+      </form>}
     </section>
   );
 }

@@ -20,3 +20,8 @@ export function cartView(cart: readonly CartLine[], items: ReadonlyMap<number, P
   const rows = ready ? cartRows(cart, items) : [];
   return { ready, rows, count: cartCount(cart), ...cartTotal(rows) };
 }
+export function deliveryTotals(total: number, fee: number, threshold: number) {
+  const remaining = fee === 0 ? 0 : Math.max(0, threshold - total);
+  const shipping = remaining > 0 ? fee : 0;
+  return { shipping, remaining, payable: total + shipping };
+}

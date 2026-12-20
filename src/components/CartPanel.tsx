@@ -22,6 +22,7 @@ export default function CartPanel() {
         <h2 className="mini__title">خلاصه سبد خرید شما</h2>
         <svg className="icon mini__empty-icon" aria-hidden="true" focusable="false"><use href="#i-cart" /></svg>
         <p>سبد خرید شما خالی است.</p>
+        <Link className="btn btn--green" to="/" search={{}}>شروع خرید</Link>
       </div> : <div className="mini">
         <div className="mini__head"><h2 className="mini__title">خلاصه سبد خرید شما</h2><span className="mini__count">{count} کالا</span></div>
         <ul className="mini__list">
@@ -40,7 +41,7 @@ export default function CartPanel() {
         </ul>
         <div className="mini__foot">
           <div className="mini__total"><Amount total={view.total} old={view.oldTotal} discount={view.discount} /></div>
-          <Link className="checkout" to="/checkout" search={{}}>تسویه حساب</Link>
+          <Link className="checkout" to="/cart" search={{}}>مشاهده سبد خرید</Link>
         </div>
       </div>}
     </section>

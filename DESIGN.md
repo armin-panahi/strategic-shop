@@ -3,7 +3,7 @@
 ## Needs
 - Browse products, select a category or offers, search, add/remove packaged sale units and inspect the cart.
 - Preserve category and search together in a shareable URL; preserve the cart across refreshes.
-- Limit quantities to the current stock. Checkout validates the delivery details locally, clears the cart and returns home.
+- Limit quantities to the current stock. Checkout validates the delivery details locally, shows a printable preview and preserves the cart.
 
 ## Parts of the page
 Header, category filters, home hero, product shelves, promotional banners, category/search grids, quantity controls, cart summary and footer.
@@ -20,7 +20,8 @@ The existing Armin brand/contact details stay in the presentation layer; the API
 | `/plp/$carouselId` (e.g. `#/plp/dairy`) | `PlpPage` | `useParams({ from: '/plp/$carouselId' })` supplies the ID. The page finds that shelf in `homeShelves` using the catalog from `useCatalog`. Inside `homeShelves`, `carouselProducts` selects discounted offer items or the items for the configured category ID. The shelf supplies the title and complete list. An optional `q` filters that list before `Catalog` displays its count and cards. The PLP validates `sort` as `default` or `price`. `sortProducts` preserves the original order or sorts a copy by the discounted unit price. |
 | `/plp/$carouselId` with an unknown ID (e.g. `#/plp/nothing`) | `PlpPage` | After loading, the shelf lookup yields no match. The page displays «این فهرست پیدا نشد» and a link home. |
 | `/product/$productId` | `ProductPage` | Converts the route parameter with `Number(productId)` and looks up the item in the loaded model. Missing IDs show «محصول پیدا نشد». |
-| `/checkout` | `CheckoutPage` | Controlled name, mobile and address inputs use local state. A valid submission calls the cart’s `clear` action and replaces the checkout history entry with Home. |
+| `/cart` | `CartPage` | Edit quantities and review shipping after discounts. |
+| `/checkout` | `CheckoutRoute` | Controlled name, mobile and address inputs use local state. A valid submission previews the order locally without payment. |
 | Any unmatched path (e.g. `#/nowhere`) | `NotFound` | The root route selects its `notFoundComponent`. Its message and home link are static. |
 
 ## Stores
@@ -28,7 +29,7 @@ The existing Armin brand/contact details stay in the presentation layer; the API
 | Store | Defined in | What it holds | Who changes it | Where it is stored |
 | --- | --- | --- | --- | --- |
 | Theme | [useThemeStore.ts](src/hooks/useThemeStore.ts) | `theme` starts as `light` and can be `light` or `dark`. | `ThemeToggle` calls `toggle()`. `Layout` reads the result and applies `data-theme`. | Zustand’s `persist` middleware saves the theme in browser `localStorage` under `strategic-theme`. |
-| Cart | [useCartStore.ts](src/hooks/useCartStore.ts) | `lines` holds product IDs and quantities. `items` holds the catalog lookup. `catalogStatus` tracks loading, ready or error. | The add buttons in `ProductCard` and `ProductPage` call `add`. Checkout calls `clear` after validation. `QuantityControl` calls `add` or `remove`. Both actions use the pure `changeCart` function. `useCatalog` calls `startCatalogLoad`, `setCatalog` or `failCatalogLoad`. On success, `setCatalog` reconciles the saved quantities with stock. | [cart-storage.ts](src/storage/cart-storage.ts) restores `lines` with `loadCart`. A store subscription calls `saveCart` when the lines change. The `localStorage` key is `armin-market:cart`. Catalog items and readiness stay in memory. |
+| Cart | [useCartStore.ts](src/hooks/useCartStore.ts) | `lines` holds product IDs and quantities. `items` holds the catalog lookup. `catalogStatus` tracks loading, ready or error. | The add buttons in `ProductCard` and `ProductPage` call `add`. The cart clears after explicit confirmation. `QuantityControl` calls `add` or `remove`. Both actions use the pure `changeCart` function. `useCatalog` calls `startCatalogLoad`, `setCatalog` or `failCatalogLoad`. On success, `setCatalog` reconciles the saved quantities with stock. | [cart-storage.ts](src/storage/cart-storage.ts) restores `lines` with `loadCart`. A store subscription calls `saveCart` when the lines change. The `localStorage` key is `armin-market:cart`. Catalog items and readiness stay in memory. |
 
 I chose Zustand for the cart because the theme already uses it. The header subscribes to the item count, each quantity control reads its own product’s quantity, and the cart panel derives totals from the lines and current prices. The pages and product grids can pass product data down without passing cart actions through every level.
 
