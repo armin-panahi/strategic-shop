@@ -15,6 +15,7 @@ const { sortProducts, parseSort } = await load('catalog/sort-products');
 const { searchKey } = await load('features/products/search-key');
 const { visibleProducts } = await load('features/products/search');
 
+const { rememberSearch, frequentSearches, historyLimit } = await load('features/products/search-history');
 const milk = { product: { id: 1, name: 'شیر', price: 38000 }, price: 32300, stock: 2, percent: 15, soldOut: false };
 const items = new Map([[1, milk]]);
 const lines = [{ productId: 1, quantity: 2 }];
@@ -74,4 +75,23 @@ test('live results combine availability, sale and price order', async () => {
   const items = [milk, { ...milk, percent: 0 }, cheap, { ...milk, soldOut: true }];
   assert.deepEqual(catalogResults(items, { available: true, sale: true, sort: 'price' }), [cheap, milk]);
   assert.equal(catalogResults(items, {}).length, 4);
+});
+
+
+test('search history merges spelling variants and keeps newest first', () => {
+  const history = ['شير', 'نان', '  شیر  '].reduce(rememberSearch, []);
+  assert.deepEqual(history, [{ term: 'شیر', count: 2 }, { term: 'نان', count: 1 }]);
+  assert.deepEqual(frequentSearches(history), ['شیر']);
+  assert.equal(rememberSearch(history, '   '), history);
+  assert.equal(rememberSearch(history, 'ش'.repeat(101)), history);
+});
+test('frequent searches rank by count then recency without changing history', () => {
+  const history = ['نان', 'شیر', 'نان', 'شیر', 'نان', 'سیب', 'سیب', 'موز'].reduce(rememberSearch, []);
+  assert.deepEqual(frequentSearches(history), ['نان', 'سیب', 'شیر']);
+  assert.equal(history[0].term, 'موز');
+});
+test('search history evicts the oldest distinct term', () => {
+  const history = Array.from({ length: historyLimit + 1 }, (_, i) => String(i)).reduce(rememberSearch, []);
+  assert.equal(history.length, historyLimit);
+  assert.equal(history.some(entry => entry.term === '0'), false);
 });

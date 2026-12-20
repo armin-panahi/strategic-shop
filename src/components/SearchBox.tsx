@@ -1,3 +1,5 @@
+import SearchHistory from './SearchHistory';
+import { useSearchHistory } from '../hooks/useSearchHistory';
 import { Link, useSearch } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { catalogResults } from '../catalog/sort-products';
@@ -55,11 +57,28 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
   const [draft, setDraft] = useState(query);
   const inline = path === '/' || path.startsWith('/plp/');
   const text = inline ? query : draft;
-  const open = active && Boolean(text.trim());
+  const remember = useSearchHistory(state => state.remember);
+  const open = active;
+  const browsing = !text.trim();
   const ready = catalog.status === 'success' || catalog.status === 'empty';
-  const results = open && ready
+  const results = open && !browsing && ready
     ? catalogResults(selectionView(catalog.data, categoryId, text).items, inline ? filters : {})
     : [];
+
+  const suggestions = open && browsing && ready
+    ? catalogResults(categoryId === null ? [...catalog.data.items.values()] :
+      selectionView(catalog.data, categoryId, '').items, inline ? filters : {})
+      .filter(item => !item.soldOut).slice(0, 4).map(item => item.product.name)
+    : [];
+
+  function submit(term: string) {
+    if (!term.trim()) return;
+    remember(term);
+    setActive(false);
+    if (!inline || term !== query) onSearch(term);
+    document.getElementById('main')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 
   useEffect(() => {
     if (!active) return;
@@ -79,7 +98,7 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      const links = Array.from(event.currentTarget.querySelectorAll('a'));
+      const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a, [data-term]'));
       const index = links.findIndex(link => link === document.activeElement);
       const next = index + (event.key === 'ArrowDown' ? 1 : -1);
       (links[next] ?? input.current)?.focus();
@@ -93,11 +112,7 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
       }}
       onSubmit={event => {
         event.preventDefault();
-        if (!text.trim()) return;
-        setActive(false);
-        if (!inline) onSearch(text);
-        document.getElementById('main')?.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
+        submit(text);
       }}>
       <label className="sr-only" htmlFor="q">جستجوی کالا</label>
       <span className="search-ico" aria-hidden="true"><svg className="icon"><use href="#i-search" /></svg></span>
@@ -111,12 +126,14 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
         placeholder={productCount ? `جستجو در میان ${productCount.toLocaleString('fa-IR')} کالا…` : 'جستجو…'}
         autoComplete="off" aria-controls={open ? 'suggestions' : 'main'} />
       {open && <section id="suggestions" className="suggestions" aria-label="پیشنهادهای جستجو">
+        {browsing ? <SearchHistory suggestions={suggestions} choose={submit} focus={() => input.current?.focus()} /> : <>
         <p role="status">{!ready ? catalog.status === 'error' ? 'دریافت کالاها ممکن نشد.' : 'در حال جستجو…'
           : results.length ? `${results.length.toLocaleString('fa-IR')} کالا پیدا شد` : 'کالایی پیدا نشد. عبارت یا فیلترها را تغییر دهید.'}</p>
         {results.length > 0 && <>
           <ul>{results.slice(0, 5).map(item =>
-            <Suggestion key={item.product.id} item={item} close={() => setActive(false)} />)}</ul>
+            <Suggestion key={item.product.id} item={item} close={() => { remember(text); setActive(false); }} />)}</ul>
           <button type="submit" className="all-results">مشاهده همه نتایج ←</button>
+        </>}
         </>}
       </section>}
     </form>
