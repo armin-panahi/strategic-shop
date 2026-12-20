@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import type { ShopData } from '../types';
 import StoreLink from './StoreLink';
@@ -5,13 +6,29 @@ import { stripEmoji } from './shop-content';
 import CategoryLink, { type CategoryListProps } from './CategoryLink';
 import FooterAbout from './FooterAbout';
 export default function Footer({ categories, categoryId, shop }: CategoryListProps & { shop: ShopData }) {
+  const [expanded, setExpanded] = useState<string | null>(null);
+
+  function heading(id: string, title: string) {
+    const open = expanded === id;
+    return (
+      <h2 className="foot-heading">
+        <span>{title}</span>
+        <button type="button" aria-expanded={open} aria-controls={id}
+          onClick={() => setExpanded(open ? null : id)}>
+          {title}
+          <svg className="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+        </button>
+      </h2>
+    );
+  }
+
   return (
     <footer className="site-footer" id="contact">
       <div className="wrap">
         <div className="foot-grid">
           <FooterAbout about={stripEmoji(shop.about)} />
           <nav aria-label="دسته‌ها در پاورقی">
-            <h2>دسته‌ها</h2>
+            {heading('foot-cats', 'دسته‌ها')}
             <ul id="foot-cats">
               {categories.map(category => (
                 <li key={category.id}>
@@ -23,7 +40,7 @@ export default function Footer({ categories, categoryId, shop }: CategoryListPro
             </ul>
           </nav>
           <div>
-            <h2>راهنما</h2>
+            {heading('foot-help', 'راهنما')}
             <ul id="foot-help">
               <li><Link to="/recent" search={{}}>بازدیدهای اخیر</Link></li>
               {shop.help.map(item => <li key={item.label}>
@@ -32,7 +49,7 @@ export default function Footer({ categories, categoryId, shop }: CategoryListPro
             </ul>
           </div>
           <div>
-            <h2>ساعت کاری</h2>
+            {heading('foot-hours', 'ساعت کاری')}
             <ul id="foot-hours">
               {shop.schedule.map(row => <li key={row.days}>{row.days}: {row.time}</li>)}
             </ul>
