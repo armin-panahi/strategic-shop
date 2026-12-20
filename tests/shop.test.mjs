@@ -13,7 +13,7 @@ const { changeCart, reconcileCart, cartView } = await load('features/cart/cart')
 const { deliveryTotals } = await load('features/cart/cart-totals');
 const { sortProducts, parseSort } = await load('catalog/sort-products');
 const { searchKey } = await load('features/products/search-key');
-const { visibleProducts } = await load('features/products/search');
+const { visibleProducts, searchProducts } = await load('features/products/search');
 
 const { rememberSearch, frequentSearches, historyLimit } = await load('features/products/search-history');
 const milk = { product: { id: 1, name: 'شیر', price: 38000 }, price: 32300, stock: 2, percent: 15, soldOut: false };
@@ -94,4 +94,35 @@ test('search history evicts the oldest distinct term', () => {
   const history = Array.from({ length: historyLimit + 1 }, (_, i) => String(i)).reduce(rememberSearch, []);
   assert.equal(history.length, historyLimit);
   assert.equal(history.some(entry => entry.term === '0'), false);
+});
+
+const groceryIndex = ['شیر کم چرب', 'ماست چکیده', 'پرتقال', 'آب پرتقال', 'نان', 'ران مرغ'].map((name, id) => ({
+  name, text: name, item: { product: { id, name } }, categoryWords: id < 2 ? ['لبنیات'] : [],
+}));
+
+for (const [input, correction, count] of [
+  ['شيرر', 'شیر', 1], ['پرتغال', 'پرتقال', 2], ['ماسست', 'ماست', 1],
+  ['شری', 'شیر', 1], ['پرتقل', 'پرتقال', 2], ['لبنیات شیرر', 'لبنیات شیر', 1],
+  ['شیر کمچرب', 'شیر کم چرب', 1], ['لبنیاتت ماست', 'لبنیات ماست', 1],
+]) {
+  test('search correction for ' + input, () => {
+    const result = searchProducts(groceryIndex, input);
+    assert.equal(result.correction, correction);
+    assert.equal(result.items.length, count);
+  });
+}
+test('exact and partial matches take precedence over spelling guesses', () => {
+  for (const term of ['نان', 'شیر', 'شی', 'پرتقا']) {
+    const result = searchProducts(groceryIndex, term);
+    assert.equal(result.correction, null);
+    assert.ok(result.items.length);
+  }
+  assert.equal(visibleProducts(groceryIndex, 'نان').length, 1);
+});
+test('ambiguous words, numbers and unrelated terms are not guessed', () => {
+  const ambiguous = ['ماست', 'ماسک'].map(name => ({ name, text: name, categoryWords: [], item: milk }));
+  assert.deepEqual(searchProducts(ambiguous, 'ماسل'), { items: [], correction: null });
+  for (const term of ['شیر موز', 'شیر ۹۹', 'zzzz', 'نن', '']) {
+    assert.deepEqual(searchProducts(groceryIndex, term), { items: [], correction: null });
+  }
 });

@@ -15,7 +15,7 @@ export default function HomePage() {
   const category = slug ? model.categoryBySlug.get(slug) : undefined;
   if (q || category) {
     const result = selectionView(model, category?.id ?? null, q);
-    return <Catalog title={result.title} category={category} items={result.items} />;
+    return <Catalog correction={result.correction} title={result.title} category={category} items={result.items} />;
   }
   return (
     <>

@@ -1,7 +1,7 @@
 import { Link, useParams, useSearch } from '@tanstack/react-router';
 import { useCatalog } from '../../hooks/useCatalog';
 import { homeShelves } from '../../catalog/home-shelves';
-import { visibleProducts } from '../../features/products/search';
+import { searchProducts } from '../../features/products/search';
 import Catalog from '../Catalog';
 import LoadStatus from '../LoadStatus';
 
@@ -19,8 +19,10 @@ export default function PlpPage() {
       <Link className="btn btn--green" to="/" search={{}}>بازگشت به صفحه اصلی</Link>
     </section>
   );
-  const matching = q ? new Set(visibleProducts(state.data.searchIndex, q).map((item) => item.product.id)) : null;
-  const items = matching ? shelf.items.filter((item) => matching.has(item.product.id)) : shelf.items;
+  const ids = new Set(shelf.items.map(item => item.product.id));
+  const { items, correction } = q
+    ? searchProducts(state.data.searchIndex.filter(entry => ids.has(entry.item.product.id)), q)
+    : { items: shelf.items, correction: null };
   const category = shelf.kind === 'category' ? shelf.category : undefined;
-  return <Catalog title={shelf.title} category={category} items={items} />;
+  return <Catalog correction={correction} title={shelf.title} category={category} items={items} />;
 }

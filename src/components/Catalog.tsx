@@ -3,14 +3,14 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import type { Category, ProductItem } from '../types';
 import ProductGrid from './ProductGrid';
 
-type CatalogProps = { title: string; category?: Category | undefined; items: readonly ProductItem[] };
+type CatalogProps = { correction: string | null; title: string; category?: Category | undefined; items: readonly ProductItem[] };
 
-export default function Catalog({ title, category, items }: CatalogProps) {
+export default function Catalog({ correction, title, category, items }: CatalogProps) {
   const filters = useSearch({ strict: false });
   const { sort = 'default', available, sale } = filters;
   const navigate = useNavigate();
   const results = catalogResults(items, filters);
-  function update(options: { sort?: typeof sort; available?: boolean; sale?: boolean }) {
+  function update(options: { q?: string; sort?: typeof sort; available?: boolean; sale?: boolean }) {
     void navigate({ to: '.', search: prev => ({ ...prev, ...options }), resetScroll: false });
   }
   return (
@@ -26,6 +26,9 @@ export default function Catalog({ title, category, items }: CatalogProps) {
           </h1>
           <p className="catalog__count" aria-live="polite">{results.length.toLocaleString('fa-IR')} کالا</p>
         </div>
+        {correction && <p className="search-correction">
+          نتایج نزدیک برای <button type="button" onClick={() => update({ q: correction })}>«{correction}»</button>
+        </p>}
         <div className="catalog-tools">
           <label>مرتب‌سازی
             <select value={sort} onChange={event => update({ sort: parseSort(event.target.value) })}>

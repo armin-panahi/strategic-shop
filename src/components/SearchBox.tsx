@@ -61,9 +61,8 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
   const open = active;
   const browsing = !text.trim();
   const ready = catalog.status === 'success' || catalog.status === 'empty';
-  const results = open && !browsing && ready
-    ? catalogResults(selectionView(catalog.data, categoryId, text).items, inline ? filters : {})
-    : [];
+  const selection = open && !browsing && ready ? selectionView(catalog.data, categoryId, text) : null;
+  const results = selection ? catalogResults(selection.items, inline ? filters : {}) : [];
 
   const suggestions = open && browsing && ready
     ? catalogResults(categoryId === null ? [...catalog.data.items.values()] :
@@ -129,6 +128,10 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
         {browsing ? <SearchHistory suggestions={suggestions} choose={submit} focus={() => input.current?.focus()} /> : <>
         <p role="status">{!ready ? catalog.status === 'error' ? 'دریافت کالاها ممکن نشد.' : 'در حال جستجو…'
           : results.length ? `${results.length.toLocaleString('fa-IR')} کالا پیدا شد` : 'کالایی پیدا نشد. عبارت یا فیلترها را تغییر دهید.'}</p>
+        {selection?.correction && results.length > 0 &&
+          <button type="button" className="suggested-query" data-term onClick={() => submit(selection.correction ?? text)}>
+            منظورتان «{selection.correction}» بود؟
+          </button>}
         {results.length > 0 && <>
           <ul>{results.slice(0, 5).map(item =>
             <Suggestion key={item.product.id} item={item} close={() => { remember(text); setActive(false); }} />)}</ul>

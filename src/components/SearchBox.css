@@ -115,3 +115,23 @@
   .search-history { padding: var(--space-3); }
   .search-chips button { padding-inline: var(--space-2); }
 }
+
+.search-correction, .suggestions .suggested-query {
+  margin-block-start: var(--space-2);
+  background: var(--green-soft);
+  color: var(--brand-ink);
+  font-size: var(--text-label);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+}
+.suggestions .suggested-query { width: 100%; margin: 0; border-radius: 0; outline-offset: -3px; }
+.search-correction button {
+  min-height: var(--control);
+  color: inherit;
+  background: transparent;
+  border: none;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}

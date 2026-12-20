@@ -43,7 +43,7 @@ export type ApiErrorKind = 'network' | 'http' | 'parse' | 'timeout' | 'shape';
 export type ApiFailure = { kind: ApiErrorKind; file: string; status?: number };
 export type QtyOf = (id: number) => number;
 export type CatalogView = { title: string; category: Category | null; items: readonly ProductItem[]; query: string; found: boolean };
-export type ProductView = { route: Route; catalog: CatalogView; matches: ProductItem[]; tag: ProductItem | null };
+export type ProductView = { correction: string | null; route: Route; catalog: CatalogView; matches: ProductItem[]; tag: ProductItem | null };
 export type LinkOf = (slug: string) => string;
 export type PageView = { model: ShopModel; products: ProductView; home: string; hashId: string; linkOf: LinkOf; cartIds: number[]; qtyOf: QtyOf };
 export type DrawOptions = { focus?: boolean; smooth?: boolean; top?: number };
