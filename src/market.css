@@ -220,3 +220,68 @@
   #categories .sec-head { column-gap: .3rem; }
   #categories .offers-shortcut, #categories .catalog__count { font-size: .75rem; }
 }
+
+/* Promotional links */
+.banners .banner {
+  --promo-start: #93dcc4;
+  --promo-end: #e1f8ec;
+  background: radial-gradient(circle at 22% 55%, #ffffff80 0 23%, #ffffff40 23% 32%, transparent 32%),
+    linear-gradient(115deg, var(--promo-start), var(--promo-end));
+  color: #104737;
+  gap: .5rem;
+}
+.banners .banner:nth-child(even) {
+  --promo-start: #ffb16e;
+  --promo-end: #fff1da;
+  color: #69320e;
+}
+.banners .banner span { font-weight: 850; }
+.banners .banner small {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  width: fit-content;
+  padding: .3rem .7rem;
+  border-radius: var(--radius-pill);
+  background: #ffffffdb;
+  color: inherit;
+  font-size: .78rem;
+}
+.banner small .icon { width: 1rem; height: 1rem; }
+
+/* Category rails and catalog cards */
+.shelf:not(.offers) .rail {
+  margin-block: 0;
+  padding-block: .75rem 1rem;
+}
+.shelf .arrows:not(:has(button:enabled)) { display: none; }
+:is(.rail, .grid) .card {
+  box-shadow: none;
+  border-radius: 1rem;
+}
+:is(.rail, .grid) .card:focus-within { border-color: var(--brand); }
+:is(.rail, .grid) .badge { background: var(--deal); }
+:is(.rail, .grid) .price {
+  text-align: end;
+  min-height: 2.75rem;
+  line-height: 1.4;
+}
+:is(.rail, .grid) .card:not(.card--out) .price strong { color: var(--ink); }
+:is(.rail, .grid) .price small { color: var(--muted); }
+:is(.rail, .grid) .add {
+  background: var(--green-soft);
+  color: var(--brand-ink);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  :is(.rail, .grid) .add:enabled:hover { background: var(--brand); color: var(--on-brand); }
+}
+@media (max-width: 26rem) {
+  .shelf:not(.offers) .card { flex-basis: calc((100% - .75rem) / 2); min-width: 0; }
+  .shelf:not(.offers) .catalog__count { font-size: .75rem; }
+}
+@media (min-width: 64rem) {
+  .shelf:not(.offers) .rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+  .shelf:not(.offers) .card { flex-basis: calc((100% - 3.75rem) / 6); }
+}
