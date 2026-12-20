@@ -24,7 +24,7 @@ export default function MainNav({ categories, categoryId, menu }: CategoryListPr
         <input ref={toggle} className="sr-only menu-toggle" type="checkbox" id="menu-toggle" aria-controls="primary-nav" />
         <label className="burger" htmlFor="menu-toggle">
           <span className="sr-only">باز و بسته کردن منوی اصلی</span>
-          <span className="bars" />
+          <span className="bars" /><span aria-hidden="true" className="burger-text">دسته‌بندی‌ها</span>
         </label>
         <label className="scrim" htmlFor="menu-toggle" aria-hidden="true" />
         <nav onClick={(event) => { if (event.target instanceof Element && event.target.closest('a')) close(Boolean(event.target.closest('.mega-panel'))); }} onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); close(true); } }} className="main-nav" id="primary-nav" aria-label="منوی اصلی">
@@ -36,11 +36,12 @@ export default function MainNav({ categories, categoryId, menu }: CategoryListPr
               }}>
               <Link ref={trigger} activeOptions={{ exact: true, includeHash: true }} to="/" hash="categories" search={{}}>
                 <svg className="icon" aria-hidden="true" focusable="false"><use href="#i-menu" /></svg>
-                {" همه دسته‌ها"}
+                دسته‌بندی کالاها
               </Link>
               <CategoryNav menu categories={categories} categoryId={categoryId} />
             </li>
-            <li><Link to="/cart" search={{}}>سبد خرید</Link></li>
+            <li><Link to="/" search={{ all: true }}>همه کالاها</Link></li>
+            <li><Link to="/recent" search={{}}>بازدیدهای اخیر</Link></li>
             <li><Link to="/checkout" search={{}}>تسویه حساب</Link></li>
             {menu.map(item => <li key={item.label}><StoreLink list href={item.href}>{stripEmoji(item.label)}</StoreLink></li>)}
           </ul>

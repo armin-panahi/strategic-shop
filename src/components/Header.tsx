@@ -33,10 +33,6 @@ export default function Header({ categories, categoryId, productCount, query, on
           main?.scrollIntoView();
         }}>پرش به محتوای اصلی</a>
       </nav>
-      <section className="header-banner" id="notice" aria-label="اطلاعیه">
-        <svg className="icon icon--mirror" aria-hidden="true" focusable="false"><use href="#i-truck" /></svg>
-        <span>{stripEmoji(shop.notice)}</span>
-      </section>
       <header className="site-header">
         <div className="bar">
           <Brand />
@@ -47,6 +43,10 @@ export default function Header({ categories, categoryId, productCount, query, on
           <MainNav menu={shop.menu} categories={categories} categoryId={categoryId} />
         </div>
       </header>
+      <section className="header-banner" id="notice" aria-label="اطلاعیه">
+        <svg className="icon icon--mirror" aria-hidden="true" focusable="false"><use href="#i-truck" /></svg>
+        <span>{stripEmoji(shop.notice)}</span>
+      </section>
     </>
   );
 }

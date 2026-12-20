@@ -88,6 +88,19 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
     return () => document.removeEventListener('pointerdown', outside);
   }, [active]);
 
+  useEffect(() => {
+    function focusSearch(event: globalThis.KeyboardEvent) {
+      if (!(event.ctrlKey || event.metaKey) || event.code !== 'KeyK' || event.altKey || event.shiftKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      input.current?.focus();
+      input.current?.select();
+      setActive(true);
+    }
+    document.addEventListener('keydown', focusSearch);
+    return () => document.removeEventListener('keydown', focusSearch);
+  }, []);
+
   function handleKeys(event: KeyboardEvent<HTMLFormElement>) {
     if (event.nativeEvent.isComposing || !open) return;
     if (event.key === 'Escape') {
@@ -115,14 +128,15 @@ export default function SearchBox({ path, categoryId, productCount, query, onSea
       }}>
       <label className="sr-only" htmlFor="q">جستجوی کالا</label>
       <span className="search-ico" aria-hidden="true"><svg className="icon"><use href="#i-search" /></svg></span>
-      <input id="q" name="q" type="search" value={text} ref={input}
+      <kbd dir="ltr" aria-hidden="true">Ctrl K</kbd>
+      <input aria-keyshortcuts="Control+k Meta+k" id="q" name="q" type="search" value={text} ref={input}
         onFocus={() => setActive(true)} onClick={() => setActive(true)}
         onChange={event => {
           setActive(true);
           if (inline) onSearch(event.target.value);
           else setDraft(event.target.value);
         }}
-        placeholder={productCount ? `جستجو در میان ${productCount.toLocaleString('fa-IR')} کالا…` : 'جستجو…'}
+        placeholder={productCount ? `جستجو بین ${productCount.toLocaleString('fa-IR')} کالا…` : 'جستجو…'}
         autoComplete="off" aria-controls={open ? 'suggestions' : 'main'} />
       {open && <section id="suggestions" className="suggestions" aria-label="پیشنهادهای جستجو">
         {browsing ? <SearchHistory suggestions={suggestions} choose={submit} focus={() => input.current?.focus()} /> : <>

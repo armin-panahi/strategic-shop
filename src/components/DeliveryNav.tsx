@@ -24,7 +24,7 @@ export default function DeliveryNav({ count, home }: { count: number; home: bool
     <>
       <button className="delivery" type="button" onClick={edit} aria-haspopup="dialog"
         aria-label={address ? `ویرایش آدرس تحویل، ${address}` : 'انتخاب آدرس تحویل'}>
-        <Pin /><span>{address || 'انتخاب آدرس'}</span>
+        <Pin /><span>{address || 'انتخاب آدرس تحویل'}</span><svg className="icon icon--mirror" aria-hidden="true"><use href="#i-chevron-right" /></svg>
       </button>
       <FavoritesLink />
       <nav className="dock" aria-label="دسترسی سریع">
