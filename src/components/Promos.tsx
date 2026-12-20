@@ -9,7 +9,7 @@ export default function Promos({ promos }: { promos: readonly Promo[] }) {
       {promos.map(promo => {
         const [art, width, height] = bannerArt(promo.text);
         return <StoreLink className="banner" key={promo.href + promo.text} href={promo.href}>
-          {stripEmoji(promo.text)}
+          <span>{stripEmoji(promo.text)}<small>مشاهده محصولات ←</small></span>
           <img src={`./assets/images/hero/${art}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
         </StoreLink>;
       })}

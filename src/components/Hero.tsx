@@ -14,7 +14,7 @@ export default function Hero({ model }: { model: ShopModel }) {
       <div className="hero__feature">
         <div className="hero__copy">
           <h1 className="hero__title">
-            <span className="hero__brand">سوپرمارکت آرمین،</span>
+            <span className="hero__brand">تازه‌های آرمین</span>
             <span className="hero__headline">{stripEmoji(hero.title)}</span>
           </h1>
           <p className="hero__lead">{stripEmoji(hero.text)}</p>

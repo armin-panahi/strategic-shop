@@ -1,11 +1,17 @@
+import StoreLink from './StoreLink';
 import CategoryLink, { type CategoryListProps } from './CategoryLink';
 import type { CSSProperties } from 'react';
+
+const artwork = new Map([
+  ['fruits', 'produce'], ['dairy', 'dairy'], ['bakery', 'bakery'],
+  ['pantry', 'grocery'], ['drinks', 'drinks'], ['protein', 'protein'], ['snacks', 'snacks'],
+]);
 
 function categoryColor(color: string): CSSProperties & { '--cat-bg': string } {
   return { '--cat-bg': color };
 }
 
-export default function CategoryNav({ categories, categoryId, menu = false }: CategoryListProps & { menu?: boolean }) {
+export default function CategoryNav({ categories, categoryId, offersId, menu = false }: CategoryListProps & { menu?: boolean; offersId?: string | undefined }) {
   if (menu) {
     return (
       <ul className="mega-panel">
@@ -23,12 +29,19 @@ export default function CategoryNav({ categories, categoryId, menu = false }: Ca
 
   return (
     <section id="categories" aria-labelledby="categories-t">
-      <div className="sec-head"><h2 id="categories-t">دسته‌بندی‌ها</h2></div>
+      <div className="sec-head">
+        <h2 id="categories-t">دسته‌بندی‌ها</h2>
+        {offersId && <StoreLink className="offers-shortcut" href={`#${offersId}`}>پیشنهاد ویژه ←</StoreLink>}
+      </div>
       <ul className="cats">
         {categories.map(category => (
           <li key={category.id}>
             <CategoryLink active={category.id === categoryId} category={category} className="cat">
-              <span className="cat__icon-wrap" aria-hidden="true" style={categoryColor(category.color)}>{category.emoji}</span>
+              <span className="cat__icon-wrap" aria-hidden="true" style={categoryColor(category.color)}>
+                {artwork.has(category.slug)
+                  ? <img src={`./assets/images/categories/${artwork.get(category.slug)}.webp`} alt="" width="96" height="96" decoding="async" />
+                  : category.emoji}
+              </span>
               {category.name}
             </CategoryLink>
           </li>
