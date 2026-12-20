@@ -6,6 +6,14 @@ import { stripEmoji } from './shop-content';
 import type { CategoryListProps } from './CategoryLink';
 import CategoryNav from './CategoryNav';
 
+function ShortcutIcon({ name }: { name: string }) {
+  return <svg className="icon menu-shortcut" aria-hidden="true" viewBox="0 0 24 24">
+    {name === 'clock' ? <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>
+      : name === 'discount' ? <><path d="m6 18 12-12" /><circle cx="7" cy="7" r="2" /><circle cx="17" cy="17" r="2" /></>
+      : <use href={`#i-${name}`} />}
+  </svg>;
+}
+
 export default function MainNav({ categories, categoryId, menu }: CategoryListProps & { menu: readonly ShopMenuItem[] }) {
   const toggle = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
@@ -21,7 +29,9 @@ export default function MainNav({ categories, categoryId, menu }: CategoryListPr
   }
   return (
     <>
-        <input ref={toggle} className="sr-only menu-toggle" type="checkbox" id="menu-toggle" aria-controls="primary-nav" />
+        <input ref={toggle} className="sr-only menu-toggle" type="checkbox" id="menu-toggle"
+          onKeyDown={event => { if (event.key === 'Escape' && event.currentTarget.checked) close(true); }}
+          aria-controls="primary-nav" />
         <label className="burger" htmlFor="menu-toggle">
           <span className="sr-only">باز و بسته کردن منوی اصلی</span>
           <span className="bars" /><span aria-hidden="true" className="burger-text">دسته‌بندی‌ها</span>
@@ -40,10 +50,18 @@ export default function MainNav({ categories, categoryId, menu }: CategoryListPr
               </Link>
               <CategoryNav menu categories={categories} categoryId={categoryId} />
             </li>
-            <li><Link to="/" search={{ all: true }}>همه کالاها</Link></li>
-            <li><Link to="/recent" search={{}}>بازدیدهای اخیر</Link></li>
-            <li><Link to="/checkout" search={{}}>تسویه حساب</Link></li>
-            {menu.map(item => <li key={item.label}><StoreLink list href={item.href}>{stripEmoji(item.label)}</StoreLink></li>)}
+            <li className="menu-desktop"><Link to="/" search={{ all: true }}>همه کالاها</Link></li>
+            <li><Link to="/recent" search={{}}><ShortcutIcon name="clock" />بازدیدهای اخیر</Link></li>
+            <li><Link to="/checkout" search={{}}><ShortcutIcon name="cart" />تسویه حساب</Link></li>
+            {menu.map(item => {
+              const duplicate = categories.some(category => item.href === '#' + category.slug);
+              return <li key={item.label} className={duplicate ? 'menu-desktop' : undefined}>
+                <StoreLink list href={item.href} className={item.href === '#offers' ? 'menu-offer' : ''}>
+                  <ShortcutIcon name={item.href === '#offers' ? 'discount' : item.href === '#contact' ? 'phone' : 'chevron-right'} />
+                  {stripEmoji(item.label)}
+                </StoreLink>
+              </li>;
+            })}
           </ul>
         </nav>
     </>
