@@ -1130,11 +1130,6 @@ main > * + * { margin-top: 2rem; }
   text-underline-offset: .4em;
 }
 
-.foot-bar a {
-  text-decoration: underline 2px transparent;
-  text-underline-offset: .4em;
-}
-
 /* ========== Link States ========== */
 .site-footer li a:focus-visible,
 .site-footer address a:focus-visible {
@@ -1144,8 +1139,6 @@ main > * + * { margin-top: 2rem; }
 
 .site-footer li a:focus-visible .icon,
 .site-footer address a:focus-visible .icon { color: var(--foot-accent); }
-
-.foot-bar a:focus-visible { text-decoration-color: currentColor; }
 
 @media (hover: hover) {
   .site-footer li a:hover,
@@ -1157,7 +1150,6 @@ main > * + * { margin-top: 2rem; }
   .site-footer li a:hover .icon,
   .site-footer address a:hover .icon { color: var(--foot-accent); }
 
-  .foot-bar a:hover { text-decoration-color: currentColor; }
 }
 
 .site-footer li a:active,
@@ -1165,15 +1157,15 @@ main > * + * { margin-top: 2rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-footer li a,
-  .site-footer address a,
-  .foot-bar a {
+  .site-footer address a {
     transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
   }
 
   .site-footer .icon,
   .foot-bar .icon { transition: color .2s var(--ease), translate .2s var(--ease); }
 
-  .foot-bar a:is(:hover, :focus-visible) .icon { translate: 0 -.2rem; }
+  .foot-bar a { transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+  .foot-bar a:is(:hover, :focus-visible) .icon { translate: 0 -.125rem; }
 }
 
 .site-footer bdi { white-space: nowrap; }
@@ -1197,7 +1189,7 @@ main > * + * { margin-top: 2rem; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 1rem;
+  gap: .875rem 1rem;
   margin-top: 2rem;
   padding-top: .75rem;
   border-top: 1px solid var(--foot-line);
@@ -1207,10 +1199,35 @@ main > * + * { margin-top: 2rem; }
 .foot-bar a {
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
+  gap: .625rem;
   min-height: var(--control);
-  color: var(--foot-accent);
+  padding: .375rem .375rem .375rem 1rem;
+  border: 1px solid var(--foot-line);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / .06);
+  color: var(--foot-title);
+  font-size: var(--text-label);
   font-weight: 700;
+  text-decoration: none;
+}
+
+.foot-bar .icon {
+  width: 2rem;
+  height: 2rem;
+  padding: .4375rem;
+  border-radius: 50%;
+  background: var(--foot-accent);
+  color: var(--foot);
+  stroke-width: 2.4;
+}
+
+.foot-bar a:is(:hover, :focus-visible) {
+  border-color: var(--foot-accent);
+  background: rgb(255 209 102 / .12);
+}
+
+@media (max-width: 39.99rem) {
+  .foot-bar { flex-direction: column-reverse; text-align: center; }
 }
 
 /* ========== Responsive ========== */
