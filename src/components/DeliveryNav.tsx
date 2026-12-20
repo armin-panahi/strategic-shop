@@ -67,12 +67,6 @@ export default function DeliveryNav({ count, home }: { count: number; home: bool
             <circle cx="12" cy="12" r="10" /><circle cx="12" cy="9" r="3" /><path d="M6 20c0-8 12-8 12 0" />
           </svg>
         </button>
-        <a className="dock-support" href="tel:+989121234567" aria-label="تماس با پشتیبانی">
-          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 13v-2a8 8 0 0 1 16 0v3q0 7-8 7" />
-            <rect x="2" y="11" width="5" height="7" rx="2" /><rect x="17" y="11" width="5" height="7" rx="2" />
-          </svg>
-        </a>
       </nav>
       <dialog ref={account} className="address-dialog account-menu" aria-label="منوی من">
         <form method="dialog" onClick={event => {

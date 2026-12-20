@@ -79,10 +79,8 @@
   .burger-text { display: inline; font-size: .8125rem; font-weight: 800; }
   .header-banner { margin-top: .5rem; font-size: .75rem; padding: .25rem; min-height: 2rem; }
   .dock {
-    width: min(14rem, 100vw - 5rem);
+    inset-inline: .75rem;
     height: 3rem;
-    margin-inline: auto;
-    translate: 1.8rem 0;
     bottom: calc(.75rem + env(safe-area-inset-bottom));
     border: 0;
     border-radius: 2rem;
@@ -93,16 +91,6 @@
   }
   .dock .icon { width: 1.125rem; height: 1.125rem; stroke-width: 1.8; }
   .dock > [data-selected="true"], .dock button:active { color: var(--ink); background: transparent; }
-  .dock > .dock-support {
-    position: absolute;
-    inset-inline-start: calc(100% + .625rem);
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    color: white;
-    background: linear-gradient(135deg,#7954ff,#268aff);
-    box-shadow: 0 4px 14px #4159fe66;
-  }
   .account-menu form > :is(a,button:not(.btn)) {
     display: flex; gap: .5rem; align-items: center; min-height: 2.75rem;
     color: inherit; background: transparent; border: 0; padding: 0;
