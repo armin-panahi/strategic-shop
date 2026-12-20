@@ -15,10 +15,6 @@ concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -41,10 +37,38 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker build -t shop .
 
-  deploy:
+  vercel-config:
     needs: check
-    # a PR from a fork has no secrets: skip the deploy, keep the check
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.config.outputs.ready }}
+    steps:
+      - name: Check Vercel configuration
+        id: config
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          missing=()
+          for key in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [[ -z "${!key}" ]]; then missing+=("$key"); fi
+          done
+          if (( ${#missing[@]} == 3 )); then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Vercel deployment skipped. Missing Actions secrets: ${missing[*]}"
+            echo "Vercel deployment skipped. Configure Actions secrets: ${missing[*]}" >> "$GITHUB_STEP_SUMMARY"
+          elif (( ${#missing[@]} )); then
+            echo "::error::Incomplete Vercel configuration. Missing Actions secrets: ${missing[*]}"
+            exit 1
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: vercel-config
+    if: needs.vercel-config.outputs.ready == 'true'
     runs-on: ubuntu-latest
     env:
       TARGET: ${{ github.event_name == 'push' && 'production' || 'preview' }}
@@ -55,11 +79,15 @@ jobs:
         with:
           node-version: 22
       - run: npm install --global vercel@latest
-      - run: vercel pull --yes --environment=$TARGET --token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel build $PROD --token=${{ secrets.VERCEL_TOKEN }}
-      - name: Deploy
+      - name: Build and deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          url=$(vercel deploy --prebuilt $PROD --token=${{ secrets.VERCEL_TOKEN }})
+          vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
+          vercel build $PROD --token="$VERCEL_TOKEN"
+          url=$(vercel deploy --prebuilt $PROD --token="$VERCEL_TOKEN")
           echo "### $TARGET: $url" >> "$GITHUB_STEP_SUMMARY"
 
   publish:
