@@ -21,12 +21,6 @@ export default function LoadStatus({ state, children, onRetry }: { state: LoadSt
           <svg className="icon state__icon" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg>
           <h2 className="state__title">بارگذاری محصولات ممکن نشد</h2>
           <p>{state.message}</p>
-          {state.failure?.file && (
-            <p className="state__detail">
-              <bdi dir="ltr">{state.failure.file}</bdi>
-              {state.failure.status ? ` · ${state.failure.status.toLocaleString('fa-IR')}` : null}
-            </p>
-          )}
           <button className="btn" type="button" onClick={onRetry}>
             تلاش دوباره
           </button>

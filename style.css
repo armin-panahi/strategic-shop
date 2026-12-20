@@ -2037,3 +2037,39 @@ main > .back-bar + * { margin-top: 1rem; }
   .grid { gap: var(--space-2); }
   .grid .card { padding: var(--space-2); }
 }
+
+/* Cart preview is available on every route. */
+@media (max-width: 39.99rem) {
+  .cart-wrap .cart-panel {
+    inset: auto 0 var(--dock-height);
+    border-radius: var(--radius) var(--radius) 0 0;
+    transform: translateY(1rem);
+    --mini-max: min(65dvh, calc(100dvh - var(--dock-height) - 1rem));
+  }
+  .cart-wrap.is-open .cart-panel { transform: none; }
+}
+.drawer-close { display: none; }
+@media (min-width: 40rem) {
+  .cart-wrap[data-mode="pinned"] .cart-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    border-radius: var(--radius) 0 0 var(--radius);
+    padding-top: 3rem;
+    --mini-max: calc(100dvh - 3.25rem);
+  }
+  .cart-wrap[data-mode="pinned"] .mini { height: var(--mini-max); }
+  .cart-wrap[data-mode="pinned"] .mini__foot { margin-top: auto; }
+  .drawer-close {
+    display: block;
+    position: fixed;
+    top: .25rem;
+    right: 1rem;
+    z-index: 61;
+    background: var(--bg);
+    border: 0;
+    border-radius: 50%;
+    width: var(--control);
+    height: var(--control);
+    font-size: 1.5rem;
+  }
+}

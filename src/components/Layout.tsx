@@ -15,7 +15,10 @@ export default function Layout() {
   const theme = useThemeStore((s) => s.theme);
   const load = useCatalog();
   const model = load.status === 'success' || load.status === 'empty' ? load.data : EMPTY_CATALOG;
-  const { categoryId, query, search, onHome } = useShopNavigation(model);
+  const { categoryId, query, search, onHome, pageTitle } = useShopNavigation(model);
+  useEffect(() => {
+    document.title = pageTitle ? pageTitle + ' | سوپرمارکت آرمین' : 'سوپرمارکت آرمین';
+  }, [pageTitle]);
   const hash = useLocation({ select: (location) => location.hash });
   const categories = [...model.categories].sort((a, b) => a.id - b.id);
   useEffect(() => {

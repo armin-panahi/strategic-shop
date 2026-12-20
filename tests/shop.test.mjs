@@ -1,0 +1,69 @@
+import { after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'vite';
+
+const server = await createServer({
+  configFile: false, appType: 'custom',
+  server: { middlewareMode: true, hmr: false, watch: null },
+  optimizeDeps: { noDiscovery: true },
+});
+after(() => server.close());
+const load = path => server.ssrLoadModule('/src/' + path + '.ts');
+const { changeCart, reconcileCart, cartView } = await load('features/cart/cart');
+const { deliveryTotals } = await load('features/cart/cart-totals');
+const { sortProducts, parseSort } = await load('catalog/sort-products');
+const { searchKey } = await load('features/products/search-key');
+const { visibleProducts } = await load('features/products/search');
+
+const milk = { product: { id: 1, name: 'شیر', price: 38000 }, price: 32300, stock: 2, percent: 15, soldOut: false };
+const items = new Map([[1, milk]]);
+const lines = [{ productId: 1, quantity: 2 }];
+
+test('adding at stock limit and unknown products', () => {
+  assert.deepEqual(changeCart(lines, items, 1, 'add').lines, lines);
+  assert.equal(changeCart(lines, items, 99, 'add'), null);
+});
+test('removing the final unit removes the row', () => {
+  const once = changeCart(lines, items, 1, 'remove');
+  assert.equal(once.after, 1);
+  assert.deepEqual(changeCart(once.lines, items, 1, 'remove').lines, []);
+  assert.equal(lines[0].quantity, 2);
+});
+test('refresh reconciles stock and removes missing items', () => {
+  assert.deepEqual(reconcileCart([...lines, { productId: 2, quantity: 1 }], id => id === 1 ? 1 : 0),
+    [{ productId: 1, quantity: 1 }]);
+});
+test('shipping uses the discounted subtotal', () => {
+  const view = cartView(lines, items, true);
+  assert.equal(view.oldTotal, 76000);
+  assert.equal(view.discount, 15);
+  assert.deepEqual(deliveryTotals(view.total, 35000, 70000), { shipping: 35000, remaining: 5400, payable: 99600 });
+});
+for (const [amount, fee] of [[499999, 35000], [500000, 0], [500001, 0]]) {
+  test('delivery at ' + amount, () => {
+    const bill = deliveryTotals(amount, 35000, 500000);
+    assert.equal(bill.shipping, fee);
+    assert.equal(bill.payable, amount + fee);
+  });
+}
+test('free delivery never requests extra shopping', () => {
+  assert.equal(deliveryTotals(100, 0, 500000).remaining, 0);
+});
+test('Persian and Arabic spelling, digits and spaces', () => {
+  assert.equal(searchKey(' شِير  كم‌چرب ۱۲٣ '), 'شیر کم چرب 123');
+});
+test('search combines product and category terms', () => {
+  const index = [{ name: 'شیر', text: 'شیر', categoryWords: ['لبنیات'], item: milk }];
+  assert.deepEqual(visibleProducts(index, 'لبنیات شير'), [milk]);
+  assert.deepEqual(visibleProducts(index, 'شیر موز'), []);
+});
+test('sort keeps unavailable products last without mutating input', () => {
+  const unavailable = { ...milk, soldOut: true, price: 1 };
+  const cheap = { ...milk, price: 500, percent: 0 };
+  const source = [unavailable, milk, cheap];
+  assert.deepEqual(sortProducts(source, 'price'), [cheap, milk, unavailable]);
+  for (const mode of ['expensive', 'discount', parseSort('invalid')]) {
+    assert.deepEqual(sortProducts(source, mode), [milk, cheap, unavailable]);
+  }
+  assert.equal(source[0], unavailable);
+});

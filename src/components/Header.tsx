@@ -1,10 +1,8 @@
 import DeliveryNav from './DeliveryNav';
-import { Link } from '@tanstack/react-router';
 import type { ShopData } from '../types';
 import CardQuantityControls from './CardQuantityControls';
 import CartMenu from './CartMenu';
 import { stripEmoji } from './shop-content';
-import { useEffect } from 'react';
 import { useCartStore } from '../hooks/useCartStore';
 import { cartCount } from '../features/cart/cart';
 import CartPanel from './CartPanel';
@@ -24,10 +22,16 @@ type HeaderProps = CategoryListProps & {
 
 export default function Header({ categories, categoryId, productCount, query, onSearch, shop, onHome }: HeaderProps) {
   const count = useCartStore((state) => cartCount(state.lines));
-  useEffect(() => { document.title = `سوپرمارکت آرمین · ${count.toLocaleString('fa-IR')} 🛒`; }, [count]);
   return (
     <>
-      <Link className="skip" to="." hash="main" search={true}>پرش به محتوای اصلی</Link>
+      <nav aria-label="پرش در صفحه">
+        <a className="skip" href="#main" onClick={event => {
+          event.preventDefault();
+          const main = document.getElementById('main');
+          main?.focus({ preventScroll: true });
+          main?.scrollIntoView();
+        }}>پرش به محتوای اصلی</a>
+      </nav>
       <section className="header-banner" id="notice" aria-label="اطلاعیه">
         <svg className="icon icon--mirror" aria-hidden="true" focusable="false"><use href="#i-truck" /></svg>
         <span>{stripEmoji(shop.notice)}</span>

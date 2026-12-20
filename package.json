@@ -9,8 +9,9 @@
     "preview": "vite preview",
     "check": "tsc --noEmit",
     "lint": "oxlint src --deny-warnings",
-    "check:arch": "node scripts/check-arch.mjs strategic",
-    "ci": "npm run lint --if-present && npm run check && npm run test --if-present -- --run && npm run build"
+    "check:arch": "node scripts/check-arch.mjs",
+    "ci": "npm run lint && npm run check && npm run check:arch && npm test && npm run build",
+    "test": "node --test tests/shop.test.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.46",

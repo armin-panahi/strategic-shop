@@ -3,7 +3,7 @@ import LogoFrame from './LogoFrame';
 
 export default function Logo() {
   return (
-    <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logo-title logo-desc">
+    <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <title id="logo-title">Armin Supermarket Logo</title>
       <desc id="logo-desc">{"\n              A glossy green shopping cart logo with a golden check mark.\n          "}</desc>
           <defs>
