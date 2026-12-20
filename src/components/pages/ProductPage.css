@@ -1,0 +1,113 @@
+.detail-path, .detail-buy, .detail-discount, .detail-photo span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.detail-path {
+  flex-wrap: wrap;
+  margin-block: var(--space-2) var(--space-4);
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+.detail-path a, .detail-related a:not(.card a) { color: var(--brand-ink); font-weight: 700; }
+.detail-path a::after { content: "/"; margin-inline-start: var(--space-2); color: var(--muted); }
+.detail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  background: var(--surface);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--elevation);
+}
+.detail-photo {
+  display: grid;
+  position: relative;
+  place-items: center;
+  background: var(--paper);
+  color: var(--paper-ink);
+  height: clamp(17rem, 28vw, 23rem);
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 5rem;
+  padding: var(--space-4);
+}
+button.detail-photo { cursor: zoom-in; }
+.detail-photo img { position: absolute; width: 94%; height: 90%; object-fit: contain; }
+.detail-photo span {
+  position: absolute;
+  inset-inline-end: .5rem;
+  inset-block-end: .5rem;
+  padding: .375rem .75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--brand-ink);
+  border: 1px solid var(--line);
+  font-size: var(--text-caption);
+}
+.detail-viewer {
+  width: min(94vw, 42rem);
+  text-align: center;
+  border: none;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.detail-viewer img { width: 100%; max-height: 72dvh; object-fit: contain; }
+.detail-viewer::backdrop { background: rgb(5 22 12 / .72); }
+.detail-status {
+  background: var(--green-soft);
+  color: var(--brand-ink);
+  padding: .25rem .75rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+.detail-status[data-out="true"] { color: var(--muted); background: var(--bg); }
+.detail-info h1 { margin-top: var(--space-3); font-size: var(--text-title); }
+.detail-info dl { margin-block: var(--space-4); }
+.detail-info dl div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: .625rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-card);
+}
+.detail-info dt { color: var(--muted); }
+.detail-info dd { margin-inline-start: 1rem; text-align: end; font-weight: 600; }
+.detail-buy { justify-content: space-between; font-size: var(--text-label); }
+.detail-buy strong { font-size: 1.5rem; color: var(--brand-ink); }
+.detail-buy .btn { gap: .5rem; min-height: 3rem; font-size: var(--text-body); }
+.detail-buy .stepper { height: 3rem; gap: .5rem; padding: 0; }
+.detail-buy .stepper__btn { width: var(--control); height: var(--control); }
+.detail-discount { font-size: var(--text-caption); color: var(--muted); }
+.detail-discount b { border-radius: 2rem; background: var(--red); color: white; padding-inline: .5rem; }
+.detail-related { margin-top: var(--space-6); }
+.detail-related .sec-head > a { font-size: var(--text-label); }
+@media (min-width: 56rem) {
+  .detail-related .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .detail-main { grid-template-columns: 1fr; }
+  .detail-photo { height: clamp(12rem, 54vw, 18rem); }
+}
+@media (max-width: 39.99rem) {
+  .app:has(.detail-buy) { padding-bottom: calc(var(--dock-height) + 5rem); }
+  html:has(.detail-buy) { scroll-padding-bottom: calc(var(--dock-height) + 5rem); }
+  .detail-buy {
+    position: fixed;
+    inset-inline: 0;
+    bottom: var(--dock-height);
+    z-index: 20;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: .625rem var(--gutter);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / .06);
+  }
+  .detail-buy .btn { padding-inline: .75rem; font-size: var(--text-label); }
+  .detail-buy strong { font-size: 1.125rem; }
+  .detail-discount { gap: .25rem; font-size: .75rem; }
+  .detail-related h2 { font-size: var(--text-body); }
+}
