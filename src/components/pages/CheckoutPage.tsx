@@ -1,3 +1,4 @@
+import { useDelivery } from '../../hooks/useDelivery';
 import { useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useCartStore } from '../../hooks/useCartStore';
@@ -14,7 +15,9 @@ function mobileDigits(value: string) {
 }
 
 export default function CheckoutPage() {
-  const [values, setValues] = useState({ name: '', mobile: '', address: '' });
+  const { address, setAddress } = useDelivery();
+  const [contact, setContact] = useState({ name: '', mobile: '' });
+  const values = { ...contact, address };
   const [submitted, setSubmitted] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const navigate = useNavigate();
@@ -48,7 +51,7 @@ export default function CheckoutPage() {
             <input id={id} name={id} type={id === 'mobile' ? 'tel' : 'text'} autoComplete={autoComplete}
               required value={values[id]} aria-invalid={submitted && Boolean(errors[id])}
               aria-describedby={submitted && errors[id] ? id + '-error' : undefined}
-              onChange={(event) => setValues({ ...values, [id]: event.currentTarget.value })} />
+              onChange={(event) => id === 'address' ? setAddress(event.currentTarget.value) : setContact({ ...contact, [id]: event.currentTarget.value })} />
             {submitted && errors[id] && <span id={id + '-error'} role="alert">{errors[id]}</span>}
           </div>
         ))}

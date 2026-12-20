@@ -1,3 +1,4 @@
+import DeliveryNav from './DeliveryNav';
 import { Link } from '@tanstack/react-router';
 import type { ShopData } from '../types';
 import CardQuantityControls from './CardQuantityControls';
@@ -35,6 +36,7 @@ export default function Header({ categories, categoryId, productCount, query, on
         <div className="bar">
           <Brand />
           <SearchBox productCount={productCount} query={query} onSearch={onSearch} />
+          <DeliveryNav count={count} home={onHome} />
           <CartMenu key={`${categoryId}:${query}:${onHome}`} count={count}><CartPanel /></CartMenu>
           <ThemeToggle />
           <MainNav menu={shop.menu} categories={categories} categoryId={categoryId} />

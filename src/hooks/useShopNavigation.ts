@@ -10,7 +10,7 @@ export function useShopNavigation(model: ShopModel) {
   const selectedCategory = category && pathname === '/' ? model.categoryBySlug.get(category) : undefined;
   function search(text: string) {
     const updatedQuery = text.trim() ? { q: text } : {};
-    if (pathname === '/checkout' || pathname.startsWith('/product/')) {
+    if (pathname !== '/' && !pathname.startsWith('/plp/')) {
       void navigate({ to: '/', search: updatedQuery });
       return;
     }
