@@ -1,4 +1,4 @@
-# Strategic Supermarket — design on one page
+# Armin Supermarket architecture
 
 ## Needs
 - Browse products, select a category or offers, search, add/remove packaged sale units and inspect the cart.
@@ -17,9 +17,11 @@ The existing Armin brand/contact details stay in the presentation layer; the API
 | Address | Page | Where the data comes from |
 | --- | --- | --- |
 | `/` (browser `#/`) | `HomePage` | `useCatalog` supplies the model. `Home` uses `homeShelves` and `carouselProducts` for the carousels in `home.json`, in configuration order. Each shelf previews up to four items and links to its full list. Category navigation uses `categories.json`. A selected category or a search term switches the same page to `Catalog` using `selectionView`. |
-| `/plp/$carouselId` (e.g. `#/plp/dairy`) | `PlpPage` | `useParams({ from: '/plp/$carouselId' })` supplies the ID. The page finds that shelf in `homeShelves` using the catalog from `useCatalog`. Inside `homeShelves`, `carouselProducts` selects discounted offer items or the items for the configured category ID. The shelf supplies the title and complete list. An optional `q` filters that list before `Catalog` displays its count and cards. The PLP validates `sort` as `default` or `price`. `sortProducts` preserves the original order or sorts a copy by the discounted unit price. |
+| `/plp/$carouselId` (e.g. `#/plp/dairy`) | `PlpPage` | `useParams({ from: '/plp/$carouselId' })` supplies the ID. The page finds that shelf in `homeShelves` using the catalog from `useCatalog`. Inside `homeShelves`, `carouselProducts` selects discounted offer items or the items for the configured category ID. The shelf supplies the title and complete list. An optional `q` filters that list before `Catalog` displays its count and cards. Sorting supports default order, ascending and descending price, and largest discount. Sold-out items come last. |
 | `/plp/$carouselId` with an unknown ID (e.g. `#/plp/nothing`) | `PlpPage` | After loading, the shelf lookup yields no match. The page displays «این فهرست پیدا نشد» and a link home. |
 | `/product/$productId` | `ProductPage` | Converts the route parameter with `Number(productId)` and looks up the item in the loaded model. Missing IDs show «محصول پیدا نشد». |
+| `/favorites` | `FavoritesPage` | Resolve saved IDs against the current catalog. |
+| `/recent` | `RecentPage` | Show up to 20 visits in recency order and allow individual removal or clearing the list. |
 | `/cart` | `CartPage` | Edit quantities and review shipping after discounts. |
 | `/checkout` | `CheckoutRoute` | Controlled name, mobile and address inputs use local state. A valid submission previews the order locally without payment. |
 | Any unmatched path (e.g. `#/nowhere`) | `NotFound` | The root route selects its `notFoundComponent`. Its message and home link are static. |
@@ -62,7 +64,8 @@ Outlet → HomePage
       ├── Hero → StoreLink
       ├── CategoryNav → CategoryLink
       ├── OffersShelf or CategoryShelf → ProductGrid (first configured shelf)
-      ├── Promos → StoreLink
+      ├── Recommendations and Promos
+      ├── Recent products when available
       └── Remaining configured shelves → ProductGrid
 
 Outlet → PlpPage
@@ -71,7 +74,10 @@ Outlet → PlpPage
   └── Unknown carousel → Missing-list message and Link to home
 
 Outlet → ProductPage → LoadStatus, product details with add button, or missing-product message
-Outlet → CheckoutPage → Controlled delivery form
+Outlet → FavoritesPage → ProductGrid
+Outlet → RecentPage → History → ProductCard
+Outlet → CartPage → Cart lines, summary and recommendations
+Outlet → CheckoutRoute → CartPage with delivery form and order preview
 Outlet → NotFound
   └── Page-not-found message and Link to home
 ```
@@ -138,9 +144,9 @@ src/
   hooks/               Catalog loading, navigation, theme and cart stores
   catalog/             Carousel configuration and product selection
   components/          Layout, JSX views, presentation helpers and useShelfScroll
-  components/pages/    HomePage, PlpPage, ProductPage, CheckoutPage and NotFound
+  components/pages/    Storefront routes, cart, checkout, favorites and recent visits
   api/                 Fetching, response validation and parallel loading
-  storage/             Cart persistence and URL/history access
+  storage/             Cart, favorites, recent visits, search history and URL state
   features/cart/       Quantity rules, stock reconciliation and totals
   features/products/   Product model, pricing, search and selection
   shared/              Numeric range helper
@@ -150,25 +156,11 @@ src/
 
 Everything bundled for the browser is public, including Vite environment variables. API responses and stored cart entries are validated. React renders API labels as text, and links from shop content pass through a protocol check. An ordering server would need to check stock and calculate prices and totals again before accepting an order.
 
-## Implementation notes from steps 0–2
+## Product discovery and persistence
 
-Steps 0 and 1 retain week 6 metadata, both required dependencies, strict lint,
-and the existing persisted theme on the Layout wrapper.
+The header search box suggests matching products before navigation. Submitted queries and catalog filters live in the hash URL. The catalog accepts category groups, stock and sale flags, minimum and maximum prices, and a minimum discount. The mobile panel and desktop controls share the same search parameters.
 
-Step 2 uses Zustand rather than Context + reducer: the project already uses it
-for theme, and selectors let each consumer subscribe only to the data it needs.
-Header selects only the derived count; ProductCard selects only the add action.
-In step 2, ProductPurchase selected whether its product was in the cart and switched between
-the add-button child and QuantityControl; no cart lines or callbacks pass through
-the intermediate page, shelf or grid components.
-QuantityControl selects its quantity and actions; CartPanel derives rows and
-totals from lines and catalog items. Count, total and discount are never stored.
-
-The store reuses the pure cart functions and the existing storage module/key,
-so saved carts remain compatible. The validated catalog is supplied once loading
-succeeds to enforce stock limits, reconcile obsolete products and compute prices.
-Catalog metadata stays in memory; only lines are saved. Unknown IDs cannot be added.
-The subscription is disposed on Vite hot replacement. The loading effect now lives in `useCatalog`, and TanStack Router manages navigation.
+Favorites and recent visits store product IDs. Pages resolve them against the loaded catalog to display current prices and stock. Recommendations use the catalog, cart, favorites and browsing history in the browser. The storage adapters synchronize updates across tabs on the same origin.
 
 ### Cart catalog readiness
 

@@ -27,7 +27,15 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.4"
   },
-  "description": "A responsive Persian supermarket storefront built with TypeScript, Vite, and npm packages.",
+  "description": "Persian RTL grocery storefront with typo-tolerant search, price filters, favorites and a stock-aware cart.",
+  "homepage": "https://strategic-shop.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armin-panahi/strategic-shop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/armin-panahi/strategic-shop/issues"
+  },
   "engines": {
     "node": ">=22.12.0"
   }
