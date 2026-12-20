@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
+A redesigned Persian storefront with smarter search, advanced filters, favorites and personalized recommendations.
+
 ### Added
 
 - Search suggestions with product images, prices and quick add, Persian spelling corrections, search history and popular searches.
@@ -10,7 +14,7 @@
 
 ### Changed
 
-- Redesigned navigation, banners, category shelves, product pages, the cart and checkout. Added product zoom, delivery estimates and a printable order preview.
+- Redesigned navigation, banners, category shelves, product pages, the cart and checkout. Added product zoom, delivery fee calculations and a printable order preview.
 - Reduced image and font transfer sizes, split route bundles and simplified quantity controls.
 - Expanded automated checks and documented setup, container publishing and deployment.
 
@@ -70,7 +74,8 @@ First release of Armin Supermarket with a Persian RTL storefront, product catalo
 - Rendered category tile, menu, shelf, and catalog heading icons from API data.
 - Aligned carousel types with API validation and tightened DOM element types.
 
-[Unreleased]: https://github.com/armin-panahi/strategic-shop/compare/v1.0.2...main
+[Unreleased]: https://github.com/armin-panahi/strategic-shop/compare/v1.1.0...main
+[1.1.0]: https://github.com/armin-panahi/strategic-shop/releases/tag/v1.1.0
 [1.0.2]: https://github.com/armin-panahi/strategic-shop/releases/tag/v1.0.2
 [1.0.1]: https://github.com/armin-panahi/strategic-shop/releases/tag/v1.0.1
 [1.0.0]: https://github.com/armin-panahi/strategic-shop/releases/tag/v1.0.0
