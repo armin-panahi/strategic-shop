@@ -38,7 +38,7 @@
   #nav-list > .mega { border-inline-end: 1px solid var(--line); }
   .bar .search { max-width: 45rem; margin-inline-start: .5rem; }
   .search kbd {
-    position: absolute; inset-inline-end: .75rem; top: .6rem; color: var(--muted);
+    position: absolute; left: .75rem; top: .6rem; color: var(--muted);
     background: var(--surface); padding: .2rem .55rem; font: 600 .75rem/1.5 system-ui;
     border-radius: .45rem; display: block; pointer-events: none;
   }
